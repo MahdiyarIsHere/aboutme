@@ -1,0 +1,185 @@
+@font-face{font-family:Pixel;src:url(assets/pixel.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Vazir;src:url(assets/vazir.woff2) format('woff2');font-weight:100 900;font-display:swap}
+body,header,.themes,.settings>button,.icon,.journey section,.filters>*{transition:background-color .45s,color .4s,border-color .4s}
+.station,.shops,.district,.apartments,.rooftop :is(.city,.sky,.shimmer){transition:filter .6s}
+.old-sky{pointer-events:none}
+.ascent{background:linear-gradient(#191131 49%,#492760 51%)}
+[data-theme=night] .ascent{background:linear-gradient(#080c20 49%,#201c49 51%)}
+[data-theme=day] .ascent{background:linear-gradient(#207aca 49%,#495584 51%)}
+.ascent .horizon,.horizon .old-sky{background-size:100% auto;background-position:center 40%;background-repeat:no-repeat}
+html:lang(en) :is(#project-title,#skill-title,.bio h2){font-family:Pixel,monospace;font-weight:600;letter-spacing:-.035em}
+.bio h2{font-size:18px}
+.settings{display:flex;align-items:center;gap:6px}
+.sound,.language{display:grid;place-items:center;color:var(--soft);width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);background:var(--panel)}
+.language{font:700 14px Inter,Vazir,sans-serif}
+.language:lang(fa){font:700 17px Vazir,sans-serif}
+.sound svg{width:18px}
+.settings>button:hover,.sound[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+nav{position:relative;gap:0;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;width:clamp(330px,32vw,490px)}
+nav a{padding:4px 0 17px}
+nav a:before{content:'';position:absolute;left:50%;width:100%;height:2px;bottom:6px;background:var(--edge)}
+nav a:last-child:before{display:none}
+nav a:after,nav a[aria-current]:after{content:'';position:absolute;inset:auto auto 2px 50%;transform:translateX(-50%);width:6px;height:6px;box-shadow:none;border:2px solid var(--soft);background:var(--bg);border-radius:50%;z-index:1}
+nav a[aria-current]:after{border-color:var(--accent);background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.stops circle{fill:var(--panel);stroke:var(--accent);stroke-width:2}
+.stops .active{fill:#ffdd99;stroke:#fff;filter:drop-shadow(0 0 6px #ff88ba)}
+.route{stroke:#dbacff;opacity:.55;stroke-width:2}
+.line{stroke-width:2.5}
+
+/* Station exit, sidewalk and road share a baseline as the viewport changes. */
+.hero:after{--bg:#100e24}
+.street{position:relative;overflow:hidden;height:clamp(221px,26.21vw,480px);image-rendering:pixelated;background:#100e24}
+.shops{position:absolute;left:50%;translate:-50%;height:100%;min-width:100%;aspect-ratio:660/173;background:url(assets/street.png) center/100% 100%}
+.shops:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100e24 0,transparent 15%,transparent 88%,#100e24)}
+[data-theme=day] .shops{filter:brightness(1.18) hue-rotate(-13deg)}
+[data-theme=night] .shops{filter:brightness(.82) hue-rotate(-22deg)}
+.walker{position:absolute;bottom:20%;height:20%;aspect-ratio:20/36;background:url(assets/walker0.png) 0/400% 100%;animation:walk 25s linear -14s infinite,steps .68s steps(4) infinite}
+.walker:nth-child(2){background-image:url(assets/walker1.png);scale:-1 1;bottom:22%;height:18%;animation-delay:-7s,-.3s;animation-direction:reverse,normal;animation-duration:18s,.5s}
+.walker:nth-child(3){background-image:url(assets/walker2.png);bottom:19%;animation-delay:-10s,-.45s;animation-duration:32s,.72s}
+@keyframes walk{from{left:-4%}to{left:104%}}
+@keyframes steps{to{background-position:133.333% 0}}
+.cab{position:absolute;bottom:4%;left:-180px;height:16%;aspect-ratio:54/21;background:url(assets/cab.png) center/contain no-repeat;animation:drive 8s linear -4s infinite}
+.cab:after{content:'';position:absolute;left:98%;top:25%;width:70%;height:61%;background:linear-gradient(90deg,#fff4ba85,transparent);clip-path:polygon(0 39%,100% 0,100% 100%,0 60%)}
+.shops .companion{width:6.5%;height:21%;top:0;left:46%;filter:drop-shadow(1px -1px #ffa795);z-index:1}
+.shops .companion span{left:106%;top:40%}
+.tea{position:absolute;left:60.5%;top:28%;width:18.5%;height:17%;border-radius:5px;z-index:1}
+.tea:hover,.tea.happy{box-shadow:0 0 15px #ffba7599,inset 0 0 10px #ffba7599}
+.tea i{position:absolute;left:20%;bottom:92%;width:5px;height:12px;opacity:0;background:#ffedca;box-shadow:3px -6px #fff4da80}
+.tea i:nth-child(2){left:46%;animation-delay:.25s!important}
+.tea i:last-child{left:72%;animation-delay:.45s!important}
+.tea.happy i{animation:steam 1s steps(9) 2}
+@keyframes steam{20%{opacity:.9}50%{transform:translate(-5px,-13px)}100%{transform:translate(6px,-34px);opacity:0}}
+.powerlines{z-index:auto;pointer-events:none}
+.flock{position:absolute;pointer-events:auto;left:65%;top:47%;width:12%;min-width:72px;height:14%;min-height:46px;transform:translate(-50%,-50%)}
+.flock i{position:absolute;left:12%;top:38%;width:18%;height:18%;background:#100e24;clip-path:polygon(0 0,35% 20%,50% 62%,75% 14%,100% 7%,65% 65%,50% 100%,25% 60%)}
+.flock i:nth-child(2){left:40%;top:23%;animation-delay:.12s!important}
+.flock i:last-child{left:65%;top:50%;animation-delay:.23s!important}
+.flock.happy i{animation:flight 1.7s ease-in-out both,flap .27s steps(2) 6}
+@keyframes flight{50%{translate:-8vw -12svh;scale:1.4}}
+@keyframes flap{50%{transform:scaleY(-.6)}}
+.ascent:after{content:'';position:absolute;inset:0 -18% auto;height:285%;background:url(assets/apartments.png) center/100% 100% no-repeat;filter:brightness(.5);transform:translate(calc(var(--look) * -1.5 + var(--climb) * 22vw - 11vw),calc(-62% + var(--climb) * 97%));pointer-events:none}
+.ascent .weather{inset:0;z-index:1;will-change:auto}
+.weather i{position:absolute;left:var(--x);top:-10%;animation:fall var(--duration) linear var(--delay) infinite;opacity:.7;width:8px;height:5px;box-shadow:2px -2px #fff5ae;background:#ff9c5a}
+[data-theme=day] .weather i{background:#c8ec8a}
+.weather i:nth-child(n+12){display:none}
+@keyframes fall{0%{transform:translate(0,0) rotate(0deg)}35%{transform:translate(-8vw,40svh) rotate(220deg)}65%{transform:translate(2vw,70svh) rotate(335deg)}100%{transform:translate(-5vw,114svh) rotate(640deg)}}
+[data-theme=night] .weather i{display:block;box-shadow:none;width:2px;height:18px;background:#bbd8ff77;animation-name:rain;animation-duration:calc(var(--duration)*.1)}
+@keyframes rain{from{transform:translate(5vw,0) skew(-7deg)}to{transform:translate(-8vw,116svh) skew(-7deg)}}
+
+/* Downtown billboard, structural supports and countdown light. */
+#project-title,#projects .views{border-radius:9px}
+#project-title{padding:6px 20px 9px}
+.billboard{position:relative;padding:clamp(8px,1.15vw,17px);border:2px solid #130e28;outline:1px solid #b671a8;border-radius:6px;background:repeating-linear-gradient(0deg,#272042 0 4px,#1e1834 4px 6px);box-shadow:0 8px 0 #0d0b20,0 15px 40px #08061db3,inset 0 2px #975783}
+.billboard:after{content:'';position:absolute;inset:auto 0 100%;height:7px;background:repeating-linear-gradient(90deg,transparent 0 6%,#100e24 6% 14%,transparent 14% 20%);filter:drop-shadow(0 2px 2px #ffd2a5);pointer-events:none}
+.billboard:before{content:'';position:absolute;inset:100% 7% auto;height:clamp(56px,8vw,120px);z-index:-1;background:linear-gradient(90deg,#100e24 0 2%,#56375e 2% 2.5%,#1b152e 2.5% 4%,transparent 4% 96%,#100e24 96% 98%,#56375e 98% 98.5%,#1b152e 98.5%);mask-image:linear-gradient(black 64%,transparent)}
+.billboard .companion{left:48%;top:auto;bottom:100%;height:auto;width:clamp(54px,6.5vw,94px);aspect-ratio:52/46;transform:translateY(2px);filter:drop-shadow(1px -1px #ffb48c)}
+.billboard .slides{display:grid;grid-template-columns:minmax(0,1fr);border-radius:3px;box-shadow:0 0 0 2px #0b081d,0 0 10px #ffc6dc55}
+/* Size the billboard to the tallest closed slide, keeping the controls still during autoplay. */
+.slides article{grid-area:1/1;min-width:0}
+.slides article[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
+.billboard article{border:0}
+.countdown{position:absolute;bottom:2px;left:1%;width:98%;height:3px;background:linear-gradient(90deg,#c29cff,#ff9bc5,#ffdd92);box-shadow:0 0 8px #ff99cb;transform:scaleX(0);transform-origin:left}
+.controls{position:relative;z-index:1}
+.illustration{touch-action:pan-y pinch-zoom;width:100%;min-width:0}
+.illustration:focus-visible{outline-offset:-5px}
+.illustration.lit-up img{transform:scale(1.12);filter:brightness(1.3)}
+.illustration.lit-up :is(.effect,i){animation-play-state:running;opacity:1}
+.jarvis.lit-up i{animation-duration:.22s;background:#ffcc86}
+.cosmic.lit-up .effect{animation-duration:2.2s}
+.connective.lit-up .effect{animation-duration:1.15s;background:linear-gradient(transparent,#3cefff)}
+.safeguard.lit-up .effect{animation-duration:.62s;background:radial-gradient(#83ffca,transparent 40%)}
+.watch.lit-up .effect{animation-duration:1.2s;height:6px;background:#ffde7b}
+.learn{font-size:14px;color:var(--accent);font-weight:550;margin-top:12px}
+.learn:before{content:'+';display:inline-block;width:1em;text-align:start}
+.learn[aria-expanded=true]:before{content:'−'}
+.details .note{font-size:14px;margin-top:8px;min-height:0;border-inline-start:2px solid var(--edge);padding-inline-start:12px}
+.details details{margin-top:9px}
+.details h3{unicode-bidi:isolate}
+.details li,.lane button,.counter,.rocket svg,footer>a:first-child,.image-frame{direction:ltr}
+[data-theme=night] .cat.happy svg{animation:doze 1s ease-in-out}
+[data-theme=night] .cat.happy .eyes{animation:none;transform:scaleY(.35);transform-origin:70% 39%}
+[data-theme=day] .cat.happy svg{animation:jump .48s ease-in-out 2}
+@keyframes doze{50%{transform:scaleY(.75) rotate(7deg)}}
+
+/* Keep the artwork in world coordinates while the interface mirrors. */
+html:lang(fa) body{font-family:Vazir,Inter,sans-serif}
+html:lang(fa) :is(h1,h2,.role,.meta,.eyebrow,.bio p,.brand,.btn,.contributions small){font-family:Vazir,sans-serif;letter-spacing:0;line-height:1.5}
+html:lang(fa) .intro,html:lang(fa) .closing{direction:ltr}
+html:lang(fa) :is(.meta,.role,h1,.closing h2){direction:rtl;text-align:left}
+html:lang(fa) :is(.actions,.meta){justify-content:flex-end}
+html:lang(fa) .actions{direction:rtl}
+html:lang(fa) .closing h2{margin-right:auto}
+html:lang(fa) nav a:before{right:50%;left:auto}
+html:lang(fa) .heading .views{padding-inline:14px 5px}
+html:lang(fa) .details{padding:clamp(24px,3.2vw,52px);padding-inline-end:0}
+html:lang(fa) .details h3{text-align:right;font-family:Inter,sans-serif}
+html:lang(fa) .illustration{mask-image:linear-gradient(-90deg,transparent,#000 17%)}
+html:lang(fa) .controls svg{scale:-1 1}
+html:lang(fa) .contributions svg:last-child{margin-left:0;margin-right:auto}
+html:lang(fa) .countdown{transform-origin:right}
+.overpass,.powerlines{direction:ltr}
+#tray{direction:ltr}
+@media(max-width:990px){
+  .brand span{display:none}
+  .settings{gap:4px}
+  .themes button,.sound,.language{width:32px;height:32px}
+  nav{font-size:13px}
+}
+@media(max-width:780px){
+  :root{--bar:96px}
+  .bar{position:relative;align-items:flex-start;padding-top:9px}
+  .brand{height:38px;font-size:17px;gap:8px}
+  .brand span{display:block}
+  nav{position:absolute;bottom:0;width:100%;gap:0;display:grid;grid-template-columns:repeat(5,1fr);text-align:center}
+  nav a{padding-bottom:21px}
+  nav a:before{width:100%;bottom:10px}
+  nav a:after,nav a[aria-current]:after{bottom:6px}
+}
+@media(max-width:700px){
+  .settings{gap:5px}
+  .ascent .horizon{min-width:min(94svh,198vw)}
+  html:lang(fa) :is(.powerlines,.overpass){left:auto;right:50%;transform:translateX(50%)}
+  .shops .companion{left:43%}
+  .billboard .companion{width:48px;left:calc(50% - 15px)}
+  .slides article[hidden]{display:flex!important}
+  .illustration{display:block;mask-image:linear-gradient(black 78%,transparent)!important}
+  .illustration img{max-height:224px;object-fit:cover}
+  #project-title{padding:6px 12px 8px}
+  .details,html:lang(fa) .details{padding:16px}
+  .project-links{gap:9px}
+  .controls{margin-top:22px}
+  .contributions small{font-size:11px}
+  .flock{left:62%}
+  html:lang(fa) :is(.closing h2){text-align:center}
+  html:lang(fa) .closing .actions{justify-content:center}
+  html:lang(fa) .intro{padding-top:24px}
+  html:lang(fa) :is(.meta,.role,h1){text-align:right}
+  html:lang(fa) :is(.meta,.intro .actions){justify-content:flex-start}
+  html:lang(fa) .intro h1{line-height:1.2}
+  html:lang(fa) .details p{line-height:1.85}
+  .weather i:nth-child(n+35){display:none}
+}
+@media(max-width:420px){
+  .settings{gap:3px}
+  .brand span{display:none}
+  .themes button,.sound,.language{width:30px;height:30px}
+  nav{font-size:12px}
+  .billboard .companion{width:42px;left:calc(50% - 21px)}
+  .project-links{font-size:11px}
+  .details .btn{font-size:12px;padding:0 9px}
+  .filters button{padding-inline:3px}
+}
+@media(max-width:359px){
+  nav{font-size:11px}
+  #projects .views{gap:4px;padding-inline:8px 3px}
+  #projects .counter{font-size:12px}
+  .billboard .companion{bottom:calc(100% + 1px);width:35px}
+  .filters button{font-size:11px}
+  .controls{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .weather{display:none}
+  .walker{left:40%}.walker:nth-child(2){left:58%}.walker:nth-child(3){left:27%}
+  .cab{left:56%}.flock.happy i{translate:0 -20px}.tea.happy i{opacity:1}
+  .illustration.lit-up img{transform:none}
+}

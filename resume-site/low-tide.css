@@ -1,0 +1,188 @@
+/* The crew and the rig share a beam immediately above the studio. */
+.worksite{--worker:clamp(46px,5.3vw,88px)}
+.far-crane{right:auto;left:3%;bottom:22%;width:48%;height:75%;scale:-1 1;color:#bd7576;opacity:.82}
+.far-crane i:last-child{animation-delay:-3s;animation-duration:4s}
+.crane i:last-child{animation:hoist 6s ease-in-out infinite alternate,trolley 10s ease-in-out infinite alternate}
+@keyframes trolley{to{translate:8vw}}
+.steel-beam{position:absolute;bottom:0;left:6%;right:6%;height:14px;border-block:3px solid #b36a6d;background:#412742;box-shadow:0 5px #100e24}
+.crew{position:absolute;bottom:100%;width:var(--worker);height:auto;stroke:none;overflow:visible;filter:drop-shadow(2px 2px #150f22)}
+.welder{left:14%}
+.foreman{right:29%;width:calc(var(--worker)*.82)}
+.signal-arm,.welding-arm{transform-box:fill-box;transform-origin:85% 80%;animation:signal 3.6s steps(5) infinite}
+.welding-arm{transform-origin:30% 70%;animation:bend 3s steps(3) infinite}
+@keyframes signal{0%,40%,100%{transform:rotate(-40deg)}60%,80%{transform:rotate(32deg)}}
+@keyframes bend{0%,55%,100%{transform:rotate(0)}70%,88%{transform:rotate(-14deg)}}
+.arc{position:absolute;left:calc(14% + var(--worker)*.9);bottom:1px;width:5px;height:5px;background:white;box-shadow:0 0 6px 3px #90f3ff,0 0 27px 12px #45afff93;animation:weld 3s infinite}
+@keyframes weld{0%,55%{opacity:.6}15%,45%{opacity:1}60%,97%{opacity:0}}
+.arc i{position:absolute;inset:0;width:3px;height:3px;background:#ffeeb2;box-shadow:0 0 3px #ff953a;animation:spatter .83s steps(12) infinite;--x:46px;--y:-25px}
+.arc i:nth-child(2){--x:21px;--y:-45px;animation-delay:-.12s}
+.arc i:nth-child(3){--x:-19px;--y:-28px;animation-delay:-.3s}
+.arc i:nth-child(4){--x:58px;--y:-11px;animation-delay:-.51s}
+.arc i:nth-child(5){--x:10px;--y:-31px;animation-delay:-.67s}
+.arc i:nth-child(6){--x:35px;--y:-33px;animation-delay:-.38s}
+.arc i:nth-child(7){--x:-11px;--y:-15px;animation-delay:-.22s}
+@keyframes spatter{0%{opacity:1}42%{transform:translate(calc(.55 * var(--x)),var(--y))}100%{transform:translate(var(--x),25px);opacity:0}}
+
+/* Projector and film transport. */
+#building{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);padding:clamp(30px,3.25vw,48px);gap:26px 5%;background:radial-gradient(ellipse at 88% 15%,#41293877,transparent 58%),#18172a;scroll-margin-top:clamp(110px,15svh,168px)}
+.screening,.props,.transport,.recorder,.blueprint{min-width:0}
+.game-frame{width:100%;overflow:hidden}
+.game-frame img{aspect-ratio:8/5}
+.game-frame,dialog:has(.game-nav:not([hidden])) .image-frame:not(.zoomed){touch-action:pan-y pinch-zoom}
+.night-stills{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(2px,.45vw,7px);margin-top:15px}
+.night-stills button{width:100%;aspect-ratio:8/5;min-height:26px;background:url(assets/low-tide/strip.webp) no-repeat;background-size:300% 300%;opacity:.64;border-radius:2px;transition:opacity .2s}
+.night-stills button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1}
+.night-stills button[aria-pressed=true]{box-shadow:0 0 0 2px #ffbd70}
+.film-strip{display:flex;align-items:center;justify-content:space-between;font:500 12px Mono,monospace;color:#ffd9a7;margin-top:4px}
+.film-strip button{display:grid;place-items:center;width:42px;height:38px;color:#ffbd70;border-radius:5px}
+.film-strip button:hover,.film-strip button:focus-visible{background:#56364a}
+.film-strip span{text-align:center;unicode-bidi:plaintext}
+.image-frame{position:relative}
+.last-still{position:absolute;inset:0;background-repeat:no-repeat;background-size:contain;background-position:center;pointer-events:none}
+.fading{animation:fade-film .57s ease-out both}
+.dissolving{animation:dolly 1s cubic-bezier(.2,.75,.35,1) both}
+.image-frame:has(.dissolving){overflow:hidden}
+@keyframes fade-film{to{opacity:0;filter:sepia(.65);transform:scale(1.045)}}
+@keyframes dolly{from{transform:scale(1.07);filter:brightness(.65)}to{transform:scale(1);filter:none}}
+
+/* Side A, with physical reels, transport keys and a running tape counter. */
+.props{grid-column:1/-1;border-block:1px solid #644053;background:linear-gradient(95deg,#0d0e1f,#251d30);display:grid;grid-template-columns:minmax(0,1fr) 20%;align-items:center;gap:20px;padding:20px 2%}
+.recorder{display:flex;align-items:center;gap:clamp(18px,2.5vw,40px)}
+.cassette{position:relative;isolation:isolate;flex:0 0 clamp(135px,15vw,197px);aspect-ratio:1.55;background:#302a38;border:4px solid #0b0915;outline:1px solid #716060;box-shadow:inset 0 3px #4e4854,0 7px 0 #090912;transform:rotate(-4deg);border-radius:7px;color:#21162a;container-type:inline-size}
+.cassette:before{content:'';position:absolute;inset:8%;background:linear-gradient(#ffdf9e 0 36%,#e78f5b 36% 45%,#ca5152 45% 62%,#faab68 62% 74%,#ffda94 74%);border-radius:5px;border:2px solid #1c1525}
+.cassette:after{content:'';position:absolute;inset:3px;background:radial-gradient(circle at 2px 2px,#b09880 1.6px,transparent 2px) 0 0 / calc(100% - 4px) calc(100% - 4px)}
+.tape-label{position:absolute;top:13%;left:13%;font:700 7cqw Pixel,monospace}
+.tape-label b{padding:0 3px;background:#302737;color:#ffe09f;margin-right:2px}
+.spools{position:absolute;inset:38% 15% 30%;border:2px solid #674452;border-radius:30px;background:#1b1625;display:flex;align-items:center;justify-content:space-around}
+.spools i{width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#181525 39%,transparent 40%),repeating-conic-gradient(#f4daa6 0deg 32deg,#6e6062 32deg 60deg);border:2px solid #f4daa6}
+.spools span{background:repeating-linear-gradient(90deg,#655858 0 2px,#9b8580 2px 3px);width:30%;height:55%}
+.playing .spools i{animation:spin-tape 1.75s steps(18) infinite}
+@keyframes spin-tape{to{transform:rotate(360deg)}}
+.tape-base{position:absolute;bottom:0;left:16%;height:21%;width:68%;background:linear-gradient(#49414c,#292632);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-top:2px solid #66606b}
+.tape-base:before{content:'';position:absolute;inset:25% 12%;background:radial-gradient(circle at 7% 50%,#100d1b 6%,transparent 7%),radial-gradient(circle at 93% 50%,#100d1b 6%,transparent 7%)}
+.transport{flex:auto}
+.recorder-head,.tape-buttons{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.recorder-head strong{font-size:16px}
+.timecode{color:#f9c484;font:500 12px Mono,monospace}
+.tape-buttons{margin:10px 0 12px}
+.tape-buttons button{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:40px;height:38px;background:#383043;border:1px solid #73586a;box-shadow:0 3px #0b0814;border-radius:5px;color:#ffe6bc;font-size:13px;font-weight:650}
+.tape-buttons .play-tape{background:#ffbd70;color:#241625;padding-inline:11px;min-width:106px}
+.tape-buttons button:hover{filter:brightness(1.12)}
+.tape-buttons button:active{transform:translateY(2px);box-shadow:none}
+.tape-buttons svg{width:16px;height:16px}
+.seek{appearance:none;flex:1;width:100%;min-width:0;height:36px;margin:0 5px;cursor:pointer;background:linear-gradient(to right,#ffb965 var(--played),#624458 var(--played)) center/100% 4px no-repeat;accent-color:#ffb965}
+.seek::-webkit-slider-thumb{appearance:none;background:#ffcd8c;width:10px;height:18px;border-radius:2px}
+.tape-caption{font-size:14px;color:#dacbd4;line-height:1.55;min-height:3.1em}
+.playing .tape-caption{color:#fff2db}
+.motel-key{display:flex;align-items:center;flex-direction:column;position:relative;isolation:isolate;gap:4px;font-size:13px;color:#ffcd91;font-weight:600}
+.motel-key svg{width:100%;max-width:154px;height:auto;stroke:none;overflow:visible;filter:drop-shadow(3px 6px 0 #120f20)}
+.key-tag,.brass{transform-origin:93px 24px;transition:transform .38s cubic-bezier(.2,.8,.3,1.25)}
+.brass{transform:rotate(16deg);transform-origin:46px 31px}
+.motel-key:is(:hover,:focus-visible,.turned) .key-tag{transform:rotate(-17deg)}
+.motel-key:is(:hover,:focus-visible,.turned) .brass{transform:rotate(29deg)}
+.motel-key:hover{color:#fff6c9}
+.motel-key:hover svg{filter:drop-shadow(2px 2px 9px #ff84426b)}
+
+/* Numbered drawing sheets for the three development notes. */
+.blueprint{grid-column:1/-1;margin:0;color:#d9f3ff;background-color:#133357;background-image:linear-gradient(#84cdff18 1px,transparent 1px),linear-gradient(90deg,#84cdff18 1px,transparent 1px);background-size:17px 17px;border:1px solid #77b7da;border-radius:3px}
+.blueprint summary{display:flex;align-items:center;gap:12px;width:100%;padding:14px 18px;color:inherit;list-style:none;font-size:16px}
+.blueprint summary::-webkit-details-marker{display:none}
+.blueprint summary:after{content:'+';font:22px Mono,monospace}
+.blueprint[open] summary:after{content:'−'}
+.blueprint summary:hover{background:#85d2ff15}
+.blueprint summary strong{margin-inline-end:auto}
+.blueprint summary span{font:500 12px Mono,monospace;color:#a2d8fd}
+.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #89bddd8c;counter-reset:sheet}
+.sheets>div{padding:16px 18px 20px;counter-increment:sheet}
+.sheets>div+div{border-inline-start:1px dashed #89bddd8c}
+.sheets>div:before{content:'0' counter(sheet);font:600 13px Mono,monospace;color:#abdbf9}
+.sheets svg{width:100%;height:92px;stroke-width:1.3;color:#bfe9ff}
+.sheets h4{font-size:15px;margin:12px 0 8px;color:#fff}
+.sheets p{font-size:14px;line-height:1.65}
+:lang(fa) :is(.film-strip,.key-tag text,.timecode,.tape-label){font-family:Vazir,Mono,monospace}
+:lang(fa) .motel-key svg{direction:ltr}
+:lang(fa) .film-strip span{unicode-bidi:normal}
+
+/* The motel key unlocks a temporary view of the Gulf coast. */
+#port-mercy{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;background:#0f1327;color:#fff4d4;isolation:isolate}
+#port-mercy[open]{animation:iris-in .8s ease both}
+@keyframes iris-in{from{clip-path:circle(0% at 70% 62%);filter:sepia(1)}to{clip-path:circle(130% at 70% 62%);filter:sepia(0)}}
+#port-mercy::backdrop{background:#08091c55}
+.coast{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.coast canvas{position:absolute;width:100%;height:100%;image-rendering:pixelated;animation:coastal-pan 18s ease-out both}
+@keyframes coastal-pan{from{transform:scale(1.16)}to{transform:scale(1)}}
+.coast:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a0e28b0,transparent 44% 72%,#100c20be),repeating-linear-gradient(transparent 0 3px,#1113271c 3px 4px);box-shadow:inset 0 0 12vw #0f1220a3}
+.surf{position:absolute;inset:72% 17% 16% 36%;background:repeating-linear-gradient(175deg,transparent 0 7px,#ffe29380 7px 9px,transparent 9px 15px);mask-image:radial-gradient(ellipse,#000,transparent 65%);animation:tide 2.8s ease-in-out infinite alternate}
+@keyframes tide{from{opacity:.15;translate:-2%}to{opacity:.9;translate:3%}}
+.motel-neon{position:absolute;inset:33% auto auto 9%;padding:1vw 2vw;background:#172337;border:5px solid #db6b57;outline:4px solid #172337;border-radius:6px;box-shadow:inset 0 0 0 2px #ffce92,0 0 25px #ff775f85;transform:rotate(-5deg);text-align:center}
+.motel-neon:before,.motel-neon:after{content:'';position:absolute;top:calc(100% + 8px);left:24%;height:55vh;width:10px;background:#232033;box-shadow:4px 0 #0e1729}
+.motel-neon:after{left:74%}
+.motel-neon b,.motel-neon span,.motel-neon small{display:block;line-height:1.1}
+.motel-neon b{font:italic 600 clamp(32px,5vw,95px) Pixel,Vazir,monospace;color:#ffe9ae;text-shadow:2px 3px #cf5248,0 0 13px #ffa363}
+.motel-neon span{font:600 clamp(27px,3vw,74px) Mono,monospace;letter-spacing:.18em;color:#8eedee;text-shadow:0 0 12px #6feaea}
+.motel-neon small{font:600 clamp(15px,1.6vw,32px) Mono,monospace;color:#ff816a;text-shadow:0 0 10px #ff462c;animation:vacancy 4.1s steps(1) infinite}
+@keyframes vacancy{0%,79%,87%{opacity:1}82%{opacity:.3}}
+.port-location{position:absolute;top:10%;inset-inline:7%;text-shadow:0 3px #111833}
+.port-location span{font:600 clamp(14px,1.5vw,28px) Mono,monospace;letter-spacing:.05em}
+.port-location h2{font:600 clamp(52px,7vw,130px)/1 Pixel,monospace;letter-spacing:-.035em;margin-top:8px}
+#port-mercy:lang(fa) .port-location>*{font-family:Vazir,sans-serif;letter-spacing:0}
+.return-city{display:flex;align-items:center;gap:10px;position:absolute;inset-inline-end:6%;bottom:7%;background:#13152cea;border:1px solid #ffbe79;padding:12px 19px;border-radius:5px;color:#ffdfac}
+.return-city:hover{background:#362340}
+.return-city:lang(en) svg{transform:rotate(180deg)}
+.port-timer{position:absolute;inset:auto 0 0;height:4px;background:#ffcb8e;transform-origin:left;animation:count-port 18s linear forwards}
+@keyframes count-port{to{transform:scaleX(0)}}
+
+@media(max-width:1000px){
+  .cassette{flex-basis:120px}
+  .props{gap:12px}
+  .recorder{gap:15px}
+  .sheets>div{padding:14px}
+}
+@media(max-width:900px){
+  #building{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:32px}
+  .screening{grid-row:1}
+  .sheets{grid-template-columns:1fr}
+  .sheets>div+div{border-inline:0;border-top:1px dashed #89bddd8c}
+  .sheets svg{float:inline-end;width:34%;margin-inline-start:14px}
+}
+@media(max-width:760px){
+  #building{padding-inline:18px}
+  .props{grid-template-columns:1.35fr 1fr;padding:15px 0;row-gap:20px}
+  .recorder{display:contents}
+  .cassette{width:min(87%,166px);justify-self:center}
+  .transport{grid-column:1/-1;grid-row:2}
+  .motel-key{grid-area:1/2;gap:0}
+  .motel-key svg{max-width:124px}
+  .tape-caption{min-height:4.65em}
+  .blueprint summary{padding:12px;gap:8px;font-size:14px}
+  .far-crane{left:-5%;width:59%}
+  .worksite .crane:not(.far-crane){width:67%}
+  .crew{width:40px}
+  .arc{left:calc(14% + 36px)}
+  .foreman{right:25%;width:34px}
+  .film-strip{font-size:11px}
+}
+@media(max-width:480px){
+  .blueprint summary span{display:none}
+  .game-frame{box-shadow:4px 4px #100e1b}
+  .film-strip button{width:32px}
+  .sheets svg{width:100%;float:none;margin:0}
+  .motel-key{font-size:11px}
+  .tape-buttons{gap:6px}
+  .tape-buttons .play-tape{min-width:98px}
+  .tape-caption{font-size:13px}
+  .recorder-head strong{font-size:14px}
+  .timecode{font-size:11px}
+}
+@media(max-aspect-ratio:1/1){
+  .coast canvas{width:172%;left:-36%}
+  .motel-neon{inset:38% auto auto 5%;padding:10px 15px}
+}
+@media(max-height:540px){
+  .port-location{top:6%;text-align:end}
+  .port-location h2{font-size:48px}
+  .motel-neon{top:25%}
+}
+@media(prefers-reduced-motion:reduce){
+  .port-timer,.arc i{display:none}
+}
