@@ -1,6 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 900px), (pointer: coarse)');
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const root = document.documentElement;
 const clocks = ['en-US','fa-IR'].map(locale=>new Intl.DateTimeFormat(locale,{timeZone:'Asia/Tehran',hour:'numeric',minute:'2-digit'}));
@@ -16,7 +17,7 @@ function lightStation() {
   if (theme !== root.dataset.theme) {
     // Fade just the three skies. They stay attached to their moving layers
     // even if the visitor scrolls during the change of light.
-    if (lightingReady && !reduced.matches) {
+    if (lightingReady && !reduced.matches && !mobile.matches) {
       for (const layer of all('.backdrop,.horizon,.sky')) {
         const sky = document.createElement('span');
         sky.className = 'layer old-sky';
@@ -338,20 +339,40 @@ $('.language').onclick = () => {
 // The track follows the margins, shifting sides in the spaces between sections.
 const journey = $('.journey');
 const ascent = $('.ascent');
+const hero = $('.hero');
+const station = $('.station');
+const rooftop = $('.rooftop');
+const progressBar = $('.progress');
+const spark = $('.spark');
+const descent = $('.descent');
 const sections = all('main section[id]');
 const line = $('.line');
 const stops = all('.stops circle');
 const links = all('nav a');
 const street = $('.street');
 const weather = $('.weather');
-for (let i=0;i<68;i++) {
-  const particle = document.createElement('i');
-  particle.style.setProperty('--x',`${(i*37)%102}%`);
-  particle.style.setProperty('--duration',`${7 + i%8}s`);
-  particle.style.setProperty('--delay',`${-i*.79}s`);
-  weather.append(particle);
+function setWeather() {
+  const count = mobile.matches ? 10 : 68;
+  weather.replaceChildren();
+  for (let i=0;i<count;i++) {
+    const particle = document.createElement('i');
+    particle.style.setProperty('--x',`${(i*37)%102}%`);
+    particle.style.setProperty('--duration',`${7 + i%8}s`);
+    particle.style.setProperty('--delay',`${-i*.79}s`);
+    weather.append(particle);
+  }
 }
-let length = 0, raf = null;
+setWeather();
+
+// Pause loops outside the viewport, preserving their position for the return trip.
+const scenes = new IntersectionObserver(entries=>{
+  for (const entry of entries) entry.target.classList.toggle('offscreen',!entry.isIntersecting);
+}, {rootMargin:'60px 0px'});
+for (const node of all('.hero,.street,.ascent,.overpass,#projects,#tray,.worksite,#building,.barriers,.descent,#contact')) {
+  scenes.observe(node);
+}
+
+let length = 0, raf = null, layout, activeSection;
 const clamp = n => Math.min(1, Math.max(0,n));
 function track() {
   const w = journey.clientWidth;
@@ -360,6 +381,16 @@ function track() {
   const [a,b,c,d] = sections.map(s=>s.offsetTop - 28);
   const h = journey.offsetHeight;
   const entry = street.clientHeight;
+  // Measure once per layout change. Reading geometry after writing transforms
+  // in the scroll handler forces the browser to recalculate the page mid-frame.
+  const y = scrollY;
+  layout = {
+    heroHeight:hero.offsetHeight, journeyTop:journey.getBoundingClientRect().top+y,
+    streetHeight:entry, journeyHeight:h, skillsTop:c+28,
+    sectionTops:sections.map(section=>section.getBoundingClientRect().top+y),
+    descentTop:descent.getBoundingClientRect().top+y, descentHeight:descent.offsetHeight,
+    pageHeight:root.scrollHeight
+  };
   const path = `M${mid} ${entry-12} C${mid+50} ${entry+15} ${right} ${a-20} ${right} ${a+65}
     V${b-60} Q${right} ${b} ${right-65} ${b} C${mid} ${b-30} ${mid} ${b+30} ${x+65} ${b}
     Q${x} ${b} ${x} ${b+60} V${c-60} Q${x} ${c} ${x+65} ${c}
@@ -368,7 +399,7 @@ function track() {
     V${h-68} C${x} ${h+6} ${mid-60} ${h-38} ${mid} ${h-22}`;
   $('.route').setAttribute('d',path);
   line.setAttribute('d',path);
-  length = line.getTotalLength();
+  if (!mobile.matches && !reduced.matches) length = line.getTotalLength();
   const locations = [[mid,entry-12],[right,a+70],[x,b+70],[right,c+70],[x,d+70],[mid,h-22]];
   stops.forEach((stop,i) => {
     stop.setAttribute('cx',locations[i][0]);
@@ -379,34 +410,44 @@ function track() {
 }
 function motion() {
   raf = null;
-  const y = scrollY, bottom = root.scrollHeight-innerHeight;
+  const y = scrollY, h = innerHeight, bottom = layout.pageHeight-h;
   let active = 'top';
-  for (const section of sections) if (section.getBoundingClientRect().top < innerHeight*.4) active = section.id;
+  for (let i=0;i<sections.length;i++) if (layout.sectionTops[i] < y+h*.4) active = sections[i].id;
   if (y >= bottom-2) active = 'contact';
-  citySound.travel(y < $('.hero').offsetHeight * .72 ? 'metro' : ['skills','contact'].includes(active) ? 'roof' : 'street');
-  for (const [i,link] of links.entries()) {
-    const selected = link.hash==='#'+active;
-    stops[i].classList.toggle('active',selected);
-    if (selected) link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+  citySound.travel(y < layout.heroHeight*.72 ? 'metro' : ['skills','contact'].includes(active) ? 'roof' : 'street');
+  if (active !== activeSection) {
+    activeSection = active;
+    for (const [i,link] of links.entries()) {
+      const selected = link.hash==='#'+active;
+      stops[i].classList.toggle('active',selected);
+      if (selected) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
   }
   if (reduced.matches) return;
   const progress = clamp(y / Math.max(1,bottom));
-  const position = -journey.getBoundingClientRect().top;
-  const climb = clamp((position-street.clientHeight) / Math.max(1, $('#skills').offsetTop - street.clientHeight - innerHeight*.16));
+  const position = y-layout.journeyTop-layout.streetHeight;
+  const climb = clamp(position / Math.max(1, layout.skillsTop-layout.streetHeight-h*.16));
   ascent.style.setProperty('--climb',climb);
-  const routeProgress = clamp((position+innerHeight*.62-street.clientHeight) / Math.max(1,journey.clientHeight-street.clientHeight));
+  progressBar.style.transform = `scaleX(${progress})`;
+  station.style.setProperty('--ride',clamp(y/layout.heroHeight));
+  rooftop.style.setProperty('--arrival',clamp((bottom-y)/h));
+  window.frameCity?.(y,bottom,climb,h,layout);
+  if (mobile.matches) return;
+  const routeProgress = clamp((position+h*.62) / Math.max(1,layout.journeyHeight-layout.streetHeight));
   const point = line.getPointAtLength(length * routeProgress);
-  $('.progress').style.transform = `scaleX(${progress})`;
-  $('.station').style.setProperty('--ride',clamp(y / $('.hero').clientHeight));
-  $('.rooftop').style.setProperty('--arrival',clamp((bottom-y)/innerHeight));
-  window.frameCity?.(y,bottom,climb);
   line.style.strokeDashoffset = 1-routeProgress;
-  $('.spark').setAttribute('transform',`translate(${point.x} ${point.y})`);
+  spark.setAttribute('transform',`translate(${point.x} ${point.y})`);
 }
 function schedule() { if (!raf) raf = requestAnimationFrame(motion); }
 const resize = new ResizeObserver(track);
-for (const node of [journey, ...sections, $('.hero')]) resize.observe(node);
+for (const node of [journey, ...sections, hero, descent, document.body]) resize.observe(node);
+mobile.addEventListener('change',()=>{
+  setWeather();
+  ascent.style.removeProperty('--zoom');
+  line.style.removeProperty('stroke-dashoffset');
+  track();
+});
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',schedule);
 window.addEventListener('pointermove',e=>{

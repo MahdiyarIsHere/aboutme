@@ -30,7 +30,10 @@ nav{grid-template-columns:repeat(6,1fr);width:clamp(390px,36vw,520px)}
 .crane i:nth-child(3){width:10%;height:22%;right:24%;top:37%;background:#35293b;border:6px solid currentColor;box-shadow:inset 0 -6px #f37850}
 .crane i:last-child{left:21%;top:38%;height:40%;width:4px;background:#181124;animation:hoist 6s ease-in-out infinite alternate;transform-origin:top}
 .crane i:last-child:after{content:'';position:absolute;top:100%;left:-28px;width:60px;height:17px;background:repeating-linear-gradient(55deg,#1e1624 0 8px,#ffb952 8px 17px);border:2px solid #181124}
-@keyframes hoist{to{height:21%;transform:rotate(6deg)}}
+@keyframes hoist{to{transform:rotate(6deg) scaleY(.525)}}
+/* Only the cable changes length as the load rises. */
+.crane i:last-child:after{transform-origin:top;animation:counterweight 6s ease-in-out infinite alternate;animation-duration:inherit;animation-delay:inherit}
+@keyframes counterweight{to{transform:scaleY(1.905)}}
 .girders{position:absolute;left:4%;right:4%;height:clamp(540px,48vw,730px);top:84%;background:repeating-linear-gradient(90deg,#120d22 0 12px,#573352 12px 16px,transparent 16px 10%),repeating-linear-gradient(0deg,#1a1124 0 10px,#904b67 10px 13px,transparent 13px 95px);mask-image:linear-gradient(black 72%,transparent)}
 #building{display:grid;align-items:center;grid-template-columns:1fr 1.15fr;gap:5%;position:relative;background:#18172a;border:5px solid #392937;outline:2px solid #f4aa56;color:#fff1d3;border-radius:4px;margin-block:36px 25px;box-shadow:0 12px 0 #100d21,0 22px 46px #090613a6}
 #building:before,#building:after,.barriers i{background:repeating-linear-gradient(-50deg,#eda654 0 17px,#21192c 17px 32px)}
@@ -142,6 +145,14 @@ dialog:has(.game-nav:not([hidden])) .image-frame:not(.zoomed) img{max-height:cal
   #contact{height:max(440px,calc(100svh - var(--bar) - 77px))}
   #contact .rooftop{height:100%}
   #contact .closing{padding-top:24px}
+}
+@media(max-width:900px),(pointer:coarse){
+  .ascent .district,.ascent .apartments{scale:none}
+  .express{width:230vw;filter:none;background-size:auto 100%}
+  .lanterns{mix-blend-mode:normal}
+  .lanterns:after{display:none}
+  .alley:after{background:linear-gradient(110deg,#090617c2,transparent 46%),linear-gradient(-110deg,#090617b5,transparent 44%)}
+  .crane{filter:none}
 }
 @media(prefers-reduced-motion:reduce){
   .printing,.express.passing{display:none}

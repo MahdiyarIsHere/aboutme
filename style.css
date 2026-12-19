@@ -338,6 +338,8 @@ footer a{gap:9px}
   h2{font-size:27px}
   .contributions small{font-size:11px}
 }
+.offscreen *,.offscreen *::before,.offscreen *::after,
+body:has(dialog[open]) main *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

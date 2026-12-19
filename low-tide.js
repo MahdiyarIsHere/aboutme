@@ -61,18 +61,18 @@
     scene = (scene+step+screens.length)%screens.length;
     const src = `assets/low-tide/${screens[scene][0]}.webp`;
     caption();
-    dissolve(still,src);
     if (dialog.open && !gameNav.hidden) {
+      still.src = src;
       zoom(false);
       viewer.alt = $('#preview-title').textContent = still.alt;
       dissolve(viewer,src);
-    }
+    } else dissolve(still,src);
   }
   function openStills() {
+    clearDissolves();
     gameNav.hidden = false;
     viewer.alt = $('#preview-title').textContent = still.alt;
     viewer.src = still.src;
-    viewer.draggable = false;
     zoom(false);
     dialog.showModal();
     scheduleProject();

@@ -1,8 +1,8 @@
 /* The crew and the rig share a beam immediately above the studio. */
 .worksite{--worker:clamp(46px,5.3vw,88px)}
 .far-crane{right:auto;left:3%;bottom:22%;width:48%;height:75%;scale:-1 1;color:#bd7576;opacity:.82}
-.far-crane i:last-child{animation-delay:-3s;animation-duration:4s}
 .crane i:last-child{animation:hoist 6s ease-in-out infinite alternate,trolley 10s ease-in-out infinite alternate}
+.far-crane i:last-child{animation-delay:-3s;animation-duration:4s,10s}
 @keyframes trolley{to{translate:8vw}}
 .steel-beam{position:absolute;bottom:0;left:6%;right:6%;height:14px;border-block:3px solid #b36a6d;background:#412742;box-shadow:0 5px #100e24}
 .crew{position:absolute;bottom:100%;width:var(--worker);height:auto;stroke:none;overflow:visible;filter:drop-shadow(2px 2px #150f22)}
@@ -132,6 +132,14 @@
 .port-timer{position:absolute;inset:auto 0 0;height:4px;background:#ffcb8e;transform-origin:left;animation:count-port 18s linear forwards}
 @keyframes count-port{to{transform:scaleX(0)}}
 
+@media(max-width:900px),(pointer:coarse){
+  .crew{filter:none}
+  .arc i:nth-child(n+5){display:none}
+  .crane i:last-child,.crane i:last-child:after{animation-timing-function:steps(60),steps(50)}
+  .fading{animation:fade-still .36s ease-out both}
+  .dissolving{animation:none}
+  @keyframes fade-still{to{opacity:0}}
+}
 @media(max-width:1000px){
   .cassette{flex-basis:120px}
   .props{gap:12px}

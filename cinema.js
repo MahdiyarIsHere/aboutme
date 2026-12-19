@@ -127,25 +127,30 @@ function drawAlley() {
     }
   }
 }
-drawAlley();
+// Prepare the brickwork and reflections as the visitor approaches the alley.
+const alleyLoader = new IntersectionObserver(([entry])=>{
+  if (!entry.isIntersecting) return;
+  alleyLoader.disconnect();
+  drawAlley();
+},{rootMargin:'1400px 0px'});
+alleyLoader.observe(descent);
 
 const alleyWindow = $('.alley-window');
 const express = $('.express');
+const contact = $('#contact');
 let crossing, lastTrain = -Infinity;
 const ease = v => { const f=clamp(v); return f*f*(3-2*f); };
-window.frameCity = (y,bottom,climb) => {
-  const descent = $('.descent').getBoundingClientRect();
-  const h = innerHeight;
-  const movingIn = ease((h-descent.top)/(descent.height*.76));
-  const pullBack = ease((h-descent.bottom)/h);
-  const enter = ease(y / $('.hero').clientHeight);
-  $('.station').style.setProperty('--push',enter);
-  ascent.style.setProperty('--zoom',Math.sin(climb*Math.PI));
+window.frameCity = (y,bottom,climb,h,layout) => {
+  const top = layout.descentTop-y;
+  const movingIn = ease((h-top)/(layout.descentHeight*.76));
+  const pullBack = ease((h-top-layout.descentHeight)/h);
+  station.style.setProperty('--push',ease(y/layout.heroHeight));
+  if (!mobile.matches) ascent.style.setProperty('--zoom',Math.sin(climb*Math.PI));
   alleyWindow.style.setProperty('--drop',movingIn);
   alleyWindow.style.setProperty('--rise',pullBack);
-  $('#contact').style.setProperty('--wide',ease((bottom-y)/h));
-  const passed = descent.top < h*.65;
-  if (crossing !== undefined && crossing!==passed && Math.abs(descent.top-h*.65)<h*.4 && performance.now()-lastTrain>3500 && !dialog.open) {
+  contact.style.setProperty('--wide',ease((bottom-y)/h));
+  const passed = top < h*.65;
+  if (crossing !== undefined && crossing!==passed && Math.abs(top-h*.65)<h*.4 && performance.now()-lastTrain>3500 && !dialog.open) {
     lastTrain=performance.now();
     express.classList.toggle('return-trip',!passed);
     express.classList.add('passing');

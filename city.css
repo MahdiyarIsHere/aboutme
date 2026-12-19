@@ -29,14 +29,14 @@ nav a[aria-current]:after{border-color:var(--accent);background:var(--accent);bo
 /* Station exit, sidewalk and road share a baseline as the viewport changes. */
 .hero:after{--bg:#100e24}
 .street{position:relative;overflow:hidden;height:clamp(221px,26.21vw,480px);image-rendering:pixelated;background:#100e24}
-.shops{position:absolute;left:50%;translate:-50%;height:100%;min-width:100%;aspect-ratio:660/173;background:url(assets/street.png) center/100% 100%}
+.shops{position:absolute;left:50%;translate:-50%;height:100%;min-width:100%;aspect-ratio:660/173;background:url(assets/street.png) center/100% 100%;container-type:inline-size}
 .shops:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#100e24 0,transparent 15%,transparent 88%,#100e24)}
 [data-theme=day] .shops{filter:brightness(1.18) hue-rotate(-13deg)}
 [data-theme=night] .shops{filter:brightness(.82) hue-rotate(-22deg)}
-.walker{position:absolute;bottom:20%;height:20%;aspect-ratio:20/36;background:url(assets/walker0.png) 0/400% 100%;animation:walk 25s linear -14s infinite,steps .68s steps(4) infinite}
+.walker{position:absolute;left:0;bottom:20%;height:20%;aspect-ratio:20/36;background:url(assets/walker0.png) 0/400% 100%;animation:walk 25s linear -14s infinite,steps .68s steps(4) infinite}
 .walker:nth-child(2){background-image:url(assets/walker1.png);scale:-1 1;bottom:22%;height:18%;animation-delay:-7s,-.3s;animation-direction:reverse,normal;animation-duration:18s,.5s}
 .walker:nth-child(3){background-image:url(assets/walker2.png);bottom:19%;animation-delay:-10s,-.45s;animation-duration:32s,.72s}
-@keyframes walk{from{left:-4%}to{left:104%}}
+@keyframes walk{from{translate:-4cqw}to{translate:104cqw}}
 @keyframes steps{to{background-position:133.333% 0}}
 .cab{position:absolute;bottom:4%;left:-180px;height:16%;aspect-ratio:54/21;background:url(assets/cab.png) center/contain no-repeat;animation:drive 8s linear -4s infinite}
 .cab:after{content:'';position:absolute;left:98%;top:25%;width:70%;height:61%;background:linear-gradient(90deg,#fff4ba85,transparent);clip-path:polygon(0 39%,100% 0,100% 100%,0 60%)}
@@ -157,7 +157,6 @@ html:lang(fa) .countdown{transform-origin:right}
   html:lang(fa) :is(.meta,.intro .actions){justify-content:flex-start}
   html:lang(fa) .intro h1{line-height:1.2}
   html:lang(fa) .details p{line-height:1.85}
-  .weather i:nth-child(n+35){display:none}
 }
 @media(max-width:420px){
   .settings{gap:3px}
@@ -176,6 +175,20 @@ html:lang(fa) .countdown{transform-origin:right}
   .billboard .companion{bottom:calc(100% + 1px);width:35px}
   .filters button{font-size:11px}
   .controls{gap:10px}
+}
+/* Keep the route and active stops on phones without repainting the full SVG
+   and its glow on every scroll. The header still tracks continuous progress. */
+@media(max-width:900px),(pointer:coarse){
+  header{backdrop-filter:none;background:var(--bg)}
+  dialog::backdrop{backdrop-filter:none}
+  .line{stroke-dashoffset:0;filter:none;opacity:.8}
+  .spark,.ascent:after{display:none}
+  .station,.shops,.district,.apartments,.rooftop :is(.city,.sky,.shimmer),.backdrop{transition:none}
+  /* Four repeating cars cover the entire ride, including its scroll offset. */
+  .train>div{left:-70%;width:178.57143%;background-size:25% 100%;animation-name:short-metro}
+  @keyframes short-metro{to{transform:translateX(25%)}}
+  .cat .tail{animation-timing-function:steps(7)}
+  .weather i:nth-child(n+6){display:none}
 }
 @media(prefers-reduced-motion:reduce){
   .weather{display:none}
