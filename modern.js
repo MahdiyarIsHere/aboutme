@@ -81,8 +81,9 @@ whenParsed(() => {
   const roof = find('.rooftop');
   const cat = roof.querySelector('.cat');
   roof.innerHTML = svg(`${landscape}<path class="foreground" d="M0 596h1440v124H0z"/>`);
-  cat.querySelector('svg').removeAttribute('shape-rendering');
-  cat.querySelector('svg').innerHTML = `<path class="tail" d="M31 38Q19 47 6 38Q1 32 8 31"/>
+  for (const part of cat.querySelectorAll('svg')) part.removeAttribute('shape-rendering');
+  cat.querySelector('.tail').innerHTML = '<path d="M31 38Q19 47 6 38Q1 32 8 31"/>';
+  cat.querySelector('svg').innerHTML = `
     <path d="M23 41Q20 30 28 21Q24 17 24 5L31 10Q36 9 40 10L46 5Q47 17 42 22Q50 35 46 41Z"/>
     <g class="eyes"><circle cx="31" cy="16" r="1.6"/><circle cx="40" cy="16" r="1.6"/></g>`;
   roof.append(cat);

@@ -34,9 +34,10 @@ html:lang(en) :is(#project-title,#skill-title,.bio h2){font-weight:720;letter-sp
 .illustration{background:#0c1923}
 .billboard .companion{transform:translateY(13%)}
 .cat svg,.alley .cat:before,.rooftop .cat:before{transition-timing-function:ease-in-out}
-.cat .tail{position:absolute;inset:0;overflow:visible;stroke-linecap:round;animation-timing-function:ease-in-out}
-.cat:is(.happy,[data-pose=chase]) .tail{transform-origin:70% bottom}
+.cat .tail{stroke-linecap:round;animation-timing-function:ease-in-out}
 .cat[data-pose=chase]:not(.happy) .butterfly{animation-timing-function:ease-in-out,ease}
+.welding-arm{transform-origin:47.5% 67.5%}
+.signal-arm{transform-origin:29.712% 39.68%}
 .welding-arm,.signal-arm,.arc i,.tea.happy i,.puddles,.shimmer,.lanterns{animation-timing-function:ease-in-out}
 .playing .spools i{animation-timing-function:linear}
 .sky{background-image:var(--art-roof-sunset)}

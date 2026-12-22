@@ -194,24 +194,30 @@
         <div class="crane"><i></i><i></i><i></i><i></i></div>
         <div class="girders"></div>
         <div class="steel-beam">
-          <svg class="crew welder" viewBox="0 0 32 32" shape-rendering="crispEdges">
-            <path fill="#1a1714" d="M4 30v-4h6v-9h9v3h5v8h3v4h-8v-7h-3v6H4z"/>
-            <path fill="#6e655c" d="M11 23h4v6H9v-2h3zm5-2h6v2h-6z"/>
-            <g class="welding-arm">
+          <div class="crew welder">
+            <svg viewBox="0 0 32 32" shape-rendering="crispEdges">
+              <path fill="#1a1714" d="M4 30v-4h6v-9h9v3h5v8h3v4h-8v-7h-3v6H4z"/>
+              <path fill="#6e655c" d="M11 23h4v6H9v-2h3zm5-2h6v2h-6z"/>
+            </svg>
+            <svg class="welding-arm" viewBox="0 0 32 32" shape-rendering="crispEdges">
               <path fill="#1e1a16" d="M10 13h3V7h8v7h-3v2h4v5h4v5h-7v-3H8v-7h2z"/>
               <path fill="#e36b39" d="M11 14h6v7h-7v-4h1z"/><path fill="#fcd377" d="M11 17h6v2h-6zm11 5h3v3h-3z"/>
               <path fill="#ffbe4c" d="M11 8V5h2V3h6v2h2v2h3v2H11z"/><path fill="#6fe6dd" d="M17 10h5v2h-5z"/>
               <path fill="#9cced0" d="M24 25h2v2h2v2h2v2h-2v-2h-2v-2h-2z"/>
-            </g>
-          </svg>
+            </svg>
+          </div>
           <div class="arc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <svg class="crew foreman" viewBox="0 0 26 36" shape-rendering="crispEdges">
-            <path fill="#1a1714" d="M9 6h9v7h2v13h-1v7h3v3h-8v-9h-3v9H4v-3h3V22H5V12h5z"/>
-            <path fill="#ffab70" d="M8 6h6v6H9V9H8z"/>
-            <path fill="#ffcb4b" d="M6 5h3V2h2V1h6v2h2v4H6z"/>
-            <path fill="#db603b" d="M8 13h10v11H8z"/><path fill="#fce580" d="M10 13h2v11h-2zm5 0h2v11h-2zM8 20h10v2H8z"/>
-            <g class="signal-arm"><path fill="#1a1714" d="M6 14h4v4H2v-8h4z"/><path fill="#ffb454" d="M2 7h4v5H2z"/></g>
-          </svg>
+          <div class="crew foreman">
+            <svg viewBox="0 0 26 36" shape-rendering="crispEdges">
+              <path fill="#1a1714" d="M9 6h9v7h2v13h-1v7h3v3h-8v-9h-3v9H4v-3h3V22H5V12h5z"/>
+              <path fill="#ffab70" d="M8 6h6v6H9V9H8z"/>
+              <path fill="#ffcb4b" d="M6 5h3V2h2V1h6v2h2v4H6z"/>
+              <path fill="#db603b" d="M8 13h10v11H8z"/><path fill="#fce580" d="M10 13h2v11h-2zm5 0h2v11h-2zM8 20h10v2H8z"/>
+            </svg>
+            <svg class="signal-arm" viewBox="0 0 26 36" shape-rendering="crispEdges">
+              <path fill="#1a1714" d="M6 14h4v4H2v-8h4z"/><path fill="#ffb454" d="M2 7h4v5H2z"/>
+            </svg>
+          </div>
         </div>
       </div>
       <section id="building" class="wrap" aria-labelledby="building-title">
@@ -223,7 +229,7 @@
           <button class="btn primary game-preview"><svg><use href="#grid"/></svg>View game screens</button>
         </div>
         <div class="screening">
-          <button class="game-frame" aria-label="Enlarge game screen" aria-haspopup="dialog"><img loading="lazy" src="assets/low-tide/motel.webp" width="1440" height="900" alt="Low Tide — Sunset Motor Lodge" draggable="false"></button>
+          <button class="game-frame" aria-label="Enlarge game screen" aria-haspopup="dialog"><img width="1440" height="900" alt="Low Tide — Sunset Motor Lodge" draggable="false"></button>
           <div class="night-stills" role="group" aria-label="Game screenshots"></div>
           <div class="film-strip">
             <button class="prev-frame" aria-label="Previous screenshot"><svg><use href="#arrow"/></svg></button>
@@ -337,11 +343,13 @@
               <path fill="#ffb885" d="M3 10h3v1H3zm12 10h7v1h-7zm7 2h4v1h-4zm23 0h2v3h-2z"/>
             </g>
             <g class="seated">
-            <path class="tail" d="M34 36H25V39H19V42H8V39H4V35"/>
             <path d="M28 39V25H30V22H28V18H26V4H29V6H31V8H40V6H42V4H45V19H43V24H45V28H47V39Z"/>
             <path class="eyes" d="M30 14h3v3h-3zM39 14h3v3h-3z"/>
             <path fill="#ffb885" d="M44 6h1v13h-1v3h-1v-4h1zM44 24h1v4h2v9h-1v-8h-2z"/>
             </g>
+          </svg>
+          <svg class="tail seated" viewBox="0 0 52 46" aria-hidden="true" shape-rendering="crispEdges">
+            <path d="M34 36H25V39H19V42H8V39H4V35"/>
           </svg>
           <span aria-hidden="true">♥</span>
         </button>

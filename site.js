@@ -95,6 +95,9 @@ rotation.onclick = () => {
 };
 new IntersectionObserver(([entry]) => {
   visible = entry.intersectionRatio >= .35;
+  // Hidden slides still participate in grid sizing, so native lazy loading
+  // would otherwise fetch the whole carousel at the top of the page.
+  if (visible) for (const slide of slides.children) loadIllustration(slide);
   scheduleProject();
 }, {threshold: .35}).observe(slides);
 // Scrolling the card under a stationary cursor shouldn't stop autoplay.
@@ -122,6 +125,10 @@ function renderBillboards() {
   showProject(current);
 }
 const previewImage = key => `assets/${key}-preview.${key==='connective'?'jpg':'webp'}`;
+function loadIllustration(slide) {
+  const img = slide.querySelector('.illustration img');
+  if (!img.hasAttribute('src')) img.src = img.dataset.src;
+}
 function createBillboard(project,i) {
   const {name, key, type, desc, repo, live, stack} = project;
   const notes = projectNotes[key];
@@ -130,7 +137,7 @@ function createBillboard(project,i) {
   slide.setAttribute('aria-roledescription',t('slide','اسلاید'));
   slide.innerHTML = `
     <button class="illustration ${key}" aria-label="${modern?t('Preview','پیش‌نمایش'):t('Animate','پویانمایی')} ${name}">
-      <img loading="lazy" src="${modern ? previewImage(key) : smooth ? `assets/smooth/${key}.svg` : `assets/${key}.png`}" alt="" draggable="false">
+      <img loading="lazy" data-src="${modern ? previewImage(key) : smooth ? `assets/smooth/${key}.svg` : `assets/${key}.png`}" alt="" draggable="false">
       ${modern ? '' : `<span class="effect" aria-hidden="true">${key==='jarvis' ? '<i></i>'.repeat(7) : ''}</span>`}
     </button>
     <div class="details">
@@ -173,6 +180,7 @@ function showProject(index) {
   current = next;
   for (const [i,slide] of [...slides.children].entries()) {
     slide.hidden = i !== current;
+    if (!slide.hidden || visible) loadIllustration(slide);
     if (slide.hidden) {
       slide.querySelector('details').open = false;
       slide.querySelector('.note').hidden = true;

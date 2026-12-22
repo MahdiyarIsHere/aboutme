@@ -36,7 +36,7 @@ whenParsed(() => {
       svg.innerHTML=art;
     }
   }
-  redraw('.cat svg',`
+  redraw('.cat svg:first-child',`
     <g class="seated">
       <path d="M25 40Q21 35 27 26L29 22Q24 19 25 12L26 3Q27 2 32 8Q37 6 41 8L46 3Q47 2 47 10Q50 18 43 23Q48 30 47 38L49 40Z"/>
       <path fill="#ffb37c" d="M27 6 31 10 27 11ZM45 6 42 10 45 11Z"/>
@@ -53,31 +53,24 @@ whenParsed(() => {
       <path d="M5 10Q2 20 12 20Q18 17 26 26L34 32 36 25 41 29 47 26Q48 35 43 36Q51 37 49 40H31L18 30 15 40H5Q4 38 11 36L12 24Q2 24 2 11Z"/>
       <path stroke="#ffbd79" stroke-width="1.3" d="M39 32h1m3 0h1"/>
     </g>`);
-  // Rotating an inner SVG path forces layout on every frame. Animate a separate
-  // SVG in the same coordinate space so the compositor can move it directly.
-  for (const cat of document.querySelectorAll('.cat svg')) {
-    const tail = cat.cloneNode(false);
-    tail.classList.add('tail','seated');
-    tail.innerHTML = '<path d="M32 37C20 38 16 44 8 40S6 31 8 33"/>';
-    cat.after(tail);
-  }
-  redraw('.welder',`
-    <path fill="#14222d" d="M4 31Q4 28 10 28L11 19Q18 16 24 21L25 29Q31 29 28 32H20L19 25H16L14 32H4Z"/>
-    <g class="welding-arm">
-      <rect x="12" y="5" width="10" height="10" rx="4" fill="#17232e"/>
-      <path fill="#ffbc48" d="M10 9Q9 2 16 2Q21 2 22 7L25 9Z"/>
-      <path fill="#ec6c39" d="M9 22Q8 12 14 13Q18 12 20 22Z"/>
-      <path d="M10 18H17" stroke="#ffe998" stroke-width="2"/>
-      <path d="M16 16 18 21 24 24" stroke="#203440" fill="none" stroke-width="4"/>
-      <path d="M24 24 30 30" stroke="#81c7db"/><circle cx="24" cy="24" r="2" fill="#ffac4b"/>
-      <rect x="17" y="10" width="5" height="2" rx=".7" fill="#80ffea"/>
-    </g>`);
-  redraw('.foreman',`
+  redraw('.cat .tail','<path d="M32 37C20 38 16 44 8 40S6 31 8 33"/>');
+  redraw('.welder svg:first-child',`
+    <path fill="#14222d" d="M4 31Q4 28 10 28L11 19Q18 16 24 21L25 29Q31 29 28 32H20L19 25H16L14 32H4Z"/>`);
+  redraw('.welding-arm',`
+    <rect x="12" y="5" width="10" height="10" rx="4" fill="#17232e"/>
+    <path fill="#ffbc48" d="M10 9Q9 2 16 2Q21 2 22 7L25 9Z"/>
+    <path fill="#ec6c39" d="M9 22Q8 12 14 13Q18 12 20 22Z"/>
+    <path d="M10 18H17" stroke="#ffe998" stroke-width="2"/>
+    <path d="M16 16 18 21 24 24" stroke="#203440" fill="none" stroke-width="4"/>
+    <path d="M24 24 30 30" stroke="#81c7db"/><circle cx="24" cy="24" r="2" fill="#ffac4b"/>
+    <rect x="17" y="10" width="5" height="2" rx=".7" fill="#80ffea"/>`);
+  redraw('.foreman svg:first-child',`
     <path d="M7 35 8 13Q11 10 17 12L19 32Q24 32 23 36H15L13 24 11 36H3Q2 33 7 33Z" fill="#172630"/>
     <circle cx="13" cy="8" r="5" fill="#da885f"/><path fill="#ffbc48" d="M5 7Q6 5 8 5Q9 1 14 1Q19 1 19 7Z"/>
     <rect x="7" y="12" width="12" height="12" rx="2" fill="#e36c39"/>
-    <path stroke="#fff097" d="M10 13V23M16 13V23M8 21H18"/>
-    <g class="signal-arm"><path d="M9 15Q3 19 3 10" fill="none" stroke="#142431" stroke-width="4"/><circle cx="3" cy="9" r="2.5" fill="#ffc45f"/></g>`);
+    <path stroke="#fff097" d="M10 13V23M16 13V23M8 21H18"/>`);
+  redraw('.signal-arm',`
+    <path d="M9 15Q3 19 3 10" fill="none" stroke="#142431" stroke-width="4"/><circle cx="3" cy="9" r="2.5" fill="#ffc45f"/>`);
 
   // The city keeps the same silhouettes, lit windows and stars as the light changes.
   const colors = {

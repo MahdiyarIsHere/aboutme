@@ -15,6 +15,11 @@
   const still = $('.game-frame img');
   const viewer = frame.querySelector('img');
   let scene = 0;
+  const sceneImage = () => `assets/low-tide/${screens[scene][0]}.webp`;
+  function prepareStills() {
+    if (!still.hasAttribute('src')) still.src = sceneImage();
+    $('.night-stills').classList.add('ready');
+  }
   // strip.webp is a 3×3 contact sheet in the same order as the full-size stills.
   const thumbs = screens.map((_,index) => {
     const button = document.createElement('button');
@@ -59,7 +64,7 @@
   function showStill(step) {
     if (!step) return;
     scene = (scene+step+screens.length)%screens.length;
-    const src = `assets/low-tide/${screens[scene][0]}.webp`;
+    const src = sceneImage();
     caption();
     if (dialog.open && !gameNav.hidden) {
       still.src = src;
@@ -69,6 +74,7 @@
     } else dissolve(still,src);
   }
   function openStills() {
+    prepareStills();
     clearDissolves();
     gameNav.hidden = false;
     viewer.alt = $('#preview-title').textContent = still.alt;
@@ -136,19 +142,19 @@
       if (blob) tape.src = URL.createObjectURL(blob);
     }).catch(()=>{});
   }
-  const strip = $('.night-stills');
+  const screening = $('.screening');
   const nearby = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       nearby.unobserve(entry.target);
-      if (entry.target === strip) strip.classList.add('ready');
+      if (entry.target === screening) prepareStills();
       else {
         prepareTape();
         prepareCoast();
       }
     }
   },{rootMargin:'600px'});
-  nearby.observe(strip);
+  nearby.observe(screening);
   nearby.observe($('.recorder').querySelector('.transport'));
   let pendingPosition = null;
   let audioError = false;

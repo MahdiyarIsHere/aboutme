@@ -224,7 +224,8 @@ dialog::backdrop{background:#070708d9;backdrop-filter:blur(5px)}
 @keyframes shoot{2%{opacity:1}12%,100%{opacity:0;transform:rotate(-28deg) translateX(-310%)}}
 .cat{position:absolute;pointer-events:auto;left:50.8%;top:62.8%;width:10.4%;height:23.47%;z-index:2}
 .cat svg{width:100%;height:100%;fill:#0d0c0b;stroke:none;transform-origin:70% bottom}
-.cat .tail{fill:none;stroke:#0d0c0b;stroke-width:4;transform-origin:60% 80%;animation:sway 2s alternate infinite ease-in-out}
+.cat .tail{position:absolute;inset:0;overflow:visible;fill:none;stroke:#0d0c0b;stroke-width:4;transform-origin:60% 80%;animation:sway 2s alternate infinite ease-in-out}
+.cat:is(.happy,[data-pose=chase]) .tail{transform-origin:70% bottom}
 .eyes{fill:#efb56c;animation:eyes 4s infinite steps(1)}
 @keyframes eyes{94%{opacity:0}98%{opacity:1}}
 @keyframes sway{to{transform:rotate(24deg)}}
