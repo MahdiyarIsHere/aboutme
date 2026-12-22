@@ -2,20 +2,20 @@
   // Keep the in-page filmstrip and the zoomable viewer on the same frame.
   const screens = [
     ['motel','Sunset Motor Lodge','متل سان‌ست'],
-    ['office','Front desk','پذیرش متل'],
-    ['room','Motel room','اتاق متل'],
-    ['marina','Pelican Pier','اسکلهٔ پلیکان'],
-    ['coast','Coast road','جادهٔ ساحلی'],
-    ['diner','The Pearl','رستوران پرل'],
-    ['station','Radio station','ایستگاه رادیو'],
-    ['rental','Motel parking lot','پارکینگ متل'],
-    ['pearl','Port Mercy at night','پورت مرسی در شب']
+    ['courtyard','The motel courtyard','حیاط متل'],
+    ['room','June and Silas','جون و سایلس'],
+    ['marina','Pelican Marine Supply','فروشگاه لوازم دریایی پلیکان'],
+    ['coast','Driving through Port Mercy','رانندگی در پورت مرسی'],
+    ['diner','The Pearl Diner','رستوران پرل'],
+    ['station','On air at KWPM','پخش زنده در رادیو KWPM'],
+    ['lantern','The cellar lantern','فانوس زیرزمین'],
+    ['harbor','Port Mercy harbor','بندر پورت مرسی']
   ];
   const gameNav = $('.game-nav');
   const still = $('.game-frame img');
   const viewer = frame.querySelector('img');
   let scene = 0;
-  // The thumbnail sheet is Night.jpg, in the same order as the full-size stills.
+  // strip.webp is a 3×3 contact sheet in the same order as the full-size stills.
   const thumbs = screens.map((_,index) => {
     const button = document.createElement('button');
     button.style.backgroundPosition = `${index%3*50}% ${Math.floor(index/3)*50}%`;
@@ -136,11 +136,19 @@
       if (blob) tape.src = URL.createObjectURL(blob);
     }).catch(()=>{});
   }
-  const nearby = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    nearby.disconnect();
-    prepareTape();
+  const strip = $('.night-stills');
+  const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearby.unobserve(entry.target);
+      if (entry.target === strip) strip.classList.add('ready');
+      else {
+        prepareTape();
+        prepareCoast();
+      }
+    }
   },{rootMargin:'600px'});
+  nearby.observe(strip);
   nearby.observe($('.recorder').querySelector('.transport'));
   let pendingPosition = null;
   let audioError = false;
@@ -200,13 +208,13 @@
   const key = $('.motel-key');
   const coast = new Image();
   const canvas = $('.coast canvas');
-  const ctx = canvas.getContext('2d');
   let returnTimer;
   function paintCoast() {
     if (!port.open || !coast.naturalWidth || !canvas.clientWidth) return;
+    const ctx = canvas.getContext('2d');
     const aspect = canvas.clientWidth/canvas.clientHeight;
     const sky = ctx.createLinearGradient(0,0,0,238);
-    for (const [at,color] of [[0,'#12152f'],[.34,'#31586b'],[.67,'#e27971'],[1,'#ffd89b']]) sky.addColorStop(at,color);
+    for (const [at,color] of [[0,'#0b151c'],[.34,'#1e4955'],[.67,'#e07a4f'],[1,'#ffd896']]) sky.addColorStop(at,color);
     ctx.fillStyle = sky;
     ctx.fillRect(0,0,640,360);
     for (let i=1;i<90;i++) {
@@ -221,8 +229,8 @@
       if (y<11 || y%5) ctx.fillRect(center-r,178+y,r*2,1);
     }
     const fade = ctx.createLinearGradient(0,160,0,217);
-    fade.addColorStop(0,'#ec786300');
-    fade.addColorStop(1,'#ec7863');
+    fade.addColorStop(0,'#ec7a4c00');
+    fade.addColorStop(1,'#ec7a4c');
     const scene = document.createElement('canvas');
     scene.width=640; scene.height=200;
     const shore=scene.getContext('2d');
@@ -233,7 +241,7 @@
     shore.fillRect(0,160,640,200);
     ctx.drawImage(scene,0,160);
     const grade = ctx.createLinearGradient(0,160,0,360);
-    grade.addColorStop(0,'#fb783a00');grade.addColorStop(.54,'#ff976354');grade.addColorStop(1,'#0e1026cd');
+    grade.addColorStop(0,'#fb783a00');grade.addColorStop(.54,'#ff976354');grade.addColorStop(1,'#0c1014cd');
     ctx.fillStyle=grade;
     ctx.fillRect(0,160,640,200);
     for(let i=0;i<64;i++) {
@@ -242,10 +250,14 @@
     }
   }
   coast.onload = paintCoast;
-  coast.src = 'assets/tide-coast.webp';
-  new ResizeObserver(paintCoast).observe(canvas);
+  function prepareCoast() {
+    if (modern || smooth || coast.src) return;
+    coast.src = 'assets/tide-coast.webp';
+    new ResizeObserver(paintCoast).observe(canvas);
+  }
   key.onclick = () => {
     key.classList.add('turned');
+    prepareCoast();
     port.showModal();
     paintCoast();
     citySound.tone(830,570,.09,.03);

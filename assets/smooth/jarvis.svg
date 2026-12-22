@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 160">
+  <defs>
+    <radialGradient id="beam"><stop stop-color="#fbf7dc"/><stop offset=".25" stop-color="#80eee4"/><stop offset=".45" stop-color="#17677c"/><stop offset="1" stop-color="#0c1923"/></radialGradient>
+    <radialGradient id="lens"><stop stop-color="#0b2438"/><stop offset=".8" stop-color="#16586b"/><stop offset="1" stop-color="#6df0e4"/></radialGradient>
+    <path id="wave" d="M0-4V4M6-6V6M12-2V2M18-13V13M24-22V22M30-27V27M36-17V17M42-9V9M48-14V14M54-6V6M60-10V10M66-16V16M72-12V12M78-5V5M84-2V2M90-7V7M96-4V4M102-10V10M108-16V16M114-26V26M120-18V18M126-9V9M132-12V12M138-4V4"/>
+    <pattern id="stars" width="57" height="69" patternUnits="userSpaceOnUse"><circle cx="7" cy="12" r=".9" fill="#fff"/><circle cx="36" cy="49" r=".8" fill="#70ecef"/><circle cx="50" cy="31" r=".4" fill="#fff"/></pattern>
+  </defs>
+  <rect width="384" height="160" fill="#0c1923"/>
+  <ellipse cx="192" cy="80" rx="180" ry="95" fill="url(#beam)"/><rect width="384" height="160" fill="url(#stars)"/>
+  <g transform="translate(192 80)" stroke="#94f6ed" stroke-linecap="round" fill="none">
+    <use href="#wave" x="-190" stroke-width="1.7"/><use href="#wave" transform="translate(190) scale(-1 1)" stroke-width="1.7"/>
+    <circle r="58" stroke-dasharray="3 2 9 5 17 13"/><circle r="54" opacity=".6"/>
+    <circle r="49" stroke="#fff2c1" stroke-width="2" stroke-dasharray="80 16 42 8"/>
+    <circle r="38" fill="url(#lens)" stroke="#fff7da" stroke-width="2"/>
+    <ellipse rx="35" ry="16" transform="rotate(25)"/><ellipse rx="35" ry="16" transform="rotate(-25)"/>
+    <ellipse rx="35" ry="21" stroke="#fff7da"/><circle r="24" stroke-width=".5"/>
+  </g>
+</svg>

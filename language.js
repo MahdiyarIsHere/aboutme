@@ -1,10 +1,10 @@
-let persian = false;
-try { persian = localStorage.getItem('mahdiyar-language') === 'fa'; } catch {}
+let persian = document.documentElement.lang === 'fa';
 const t = (en, fa) => persian ? fa : en;
 const number = value => value.toLocaleString(t('en-US','fa-IR'));
 
 // Only static text nodes are translated here. Live controls and project data use t().
 const labels = {
+  'Home':'خانه', 'Pixel version':'نسخهٔ پیکسلی',
   'June & Silas':'جون و سایلس', 'Play tape':'پخش نوار', 'Rewind tape':'بازگشت به ابتدای نوار', 'Tape position':'موقعیت پخش نوار',
   'Room 18':'اتاق ۱۸', 'Turn the Room 18 key':'چرخاندن کلید اتاق ۱۸', 'Development log':'گزارش توسعه',
   'The Pearl · Graphics 11':'رستوران پرل · گرافیک ۱۱', 'Room 18 · Graphics 12':'اتاق ۱۸ · گرافیک ۱۲', 'Voice pass · Audio':'صداگذاری · صدا',

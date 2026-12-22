@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 160">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#664938"/><stop offset=".65" stop-color="#1c303b"/><stop offset="1" stop-color="#0c1923"/></radialGradient>
+    <pattern id="film" width="26" height="46" patternUnits="userSpaceOnUse"><rect width="26" height="21" rx="3" fill="#3c5660"/></pattern>
+    <pattern id="stars" width="78" height="57" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><g fill="#ffe1b3"><circle cx="10" cy="7" r="1"/><circle cx="27" cy="29" r=".8"/><circle cx="49" cy="14" r=".5"/></g></pattern>
+  </defs>
+  <rect width="384" height="160" fill="url(#sky)"/><rect width="384" height="160" fill="url(#stars)"/>
+  <path d="M52 0H78V160H52ZM312 0H338V160H312Z" fill="url(#film)" opacity=".65"/>
+  <g fill="#233640" stroke="#ffc077" stroke-width="3"><rect x="108" y="25" width="128" height="83" rx="12"/><rect x="130" y="42" width="128" height="83" rx="12"/></g>
+  <path d="M180 65Q180 59 186 63L216 81Q221 84 216 87L186 105Q180 108 180 102Z" fill="#ffdfb4"/>
+</svg>

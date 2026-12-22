@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 77" width="250" height="77" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#ecf3ea"/><stop offset=".23" stop-color="#a4bec0"/><stop offset=".72" stop-color="#c2d3cf"/><stop offset="1" stop-color="#486776"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#fffacd"/><stop offset=".5" stop-color="#ffd191"/><stop offset="1" stop-color="#ee8f59"/>
+    </linearGradient>
+    <g id="glass-panel">
+      <rect width="37" height="27" rx="2.3" fill="#10212c"/>
+      <rect x="1.6" y="1.8" width="33.8" height="22.3" rx="1.5" fill="url(#glass)"/>
+      <path stroke="#805b43" stroke-width=".7" d="M2 4H35M18.5 2V24M7 4V9M28 4V9M5 9H9L7 6ZM26 9H30L28 6Z" fill="none"/>
+      <path fill="#b56241" d="M2 24V19Q6 14 11 20V24M25 24Q26 16 33 18L35 20V24"/>
+      <circle cx="6" cy="16" r="2.6" fill="#b56241"/><circle cx="29" cy="16" r="2.5" fill="#b56241"/>
+      <path fill="#59382d" d="M11 24V18Q11 15 14 15C9 8 23 6 19 15Q22 16 22 19V24Z"/>
+      <path fill="#fff" opacity=".18" d="M3 2H13L4 24H2V7ZM16 2H19L10 24H7Z"/>
+    </g>
+    <g id="doors">
+      <rect width="30" height="53" rx="1.4" fill="url(#metal)" stroke="#10232e" stroke-width="1.3"/>
+      <path d="M0 38H30" stroke="#137875" stroke-width="5"/><path d="M0 38H30" stroke="#63d4c6" stroke-width="1.6"/>
+      <rect x="1.6" y="3" width="12" height="25" rx="1.5" stroke="#1d3443" fill="url(#glass)"/>
+      <rect x="16.6" y="3" width="12" height="25" rx="1.5" stroke="#1d3443" fill="url(#glass)"/>
+      <path d="M7 6V28M23 6V28" stroke="#b16c48" stroke-width=".9"/>
+      <path d="M15 0V53M2 50H13M17 50H28" stroke="#223c49" stroke-width=".9"/>
+    </g>
+  </defs>
+  <path d="M0 14H250V63H0Z" fill="#0e1d27"/>
+  <rect x="16" y="1" width="78" height="9" rx="2" fill="#668791"/><rect x="161" y="1" width="59" height="9" rx="2" fill="#668791"/>
+  <path d="M20 4H91M165 4H217" stroke="#223d4b" stroke-dasharray="1 2" stroke-width="4"/>
+  <rect x="6" y="68" width="238" height="6" rx="3" fill="#102330"/>
+  <rect x="2" y="6" width="246" height="63" rx="4" fill="url(#metal)" stroke="#172a34" stroke-width="1.4"/>
+  <path d="M6 8H244M2 14H248" stroke="#fff1c9" stroke-width="1.5"/>
+  <path d="M2 17H248V48H2Z" fill="#253e4b"/>
+  <path d="M2 54H248" stroke="#107674" stroke-width="5"/><path d="M2 54H248" stroke="#69d5c5" stroke-width="1.6"/>
+  <path d="M2 60H248M3 64H247" stroke="#38545e"/>
+  <use href="#glass-panel" x="68" y="19"/><use href="#glass-panel" transform="translate(145 19) scale(-1 1)"/><use href="#glass-panel" x="148" y="19"/>
+  <use href="#glass-panel" transform="translate(6 19) scale(.66 1)"/><use href="#glass-panel" transform="translate(244 19) scale(-.66 1)"/>
+  <use href="#doors" x="33" y="16"/><use href="#doors" x="188" y="16"/>
+  <rect x="105" y="8" width="41" height="8" rx="1.4" fill="#13232d"/>
+  <text x="125" y="14" text-anchor="middle" font-family="sans-serif" font-size="5.5" font-weight="bold" letter-spacing=".5" fill="#ffbf63">1 TEHRAN</text>
+</svg>

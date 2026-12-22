@@ -1,0 +1,191 @@
+/* ?style=modern — a continuous skyline above a quieter portfolio. */
+:root {
+  --bg:#17191b; --panel:#212427; --edge:#373c40; --tint:#2c3134;
+  --fg:#fffaf1; --soft:#c2c6c7; --accent:#ffbb69; --signal:#80e0c5;
+  --air:#345362; --haze:#f69765; --light:#ffe095; --sun:#fff2bc;
+  --mountain:#b87860; --snow:#ffcc93; --fold:#956456; --hill:#735958;
+  --far:#554e50; --mid:#38424a; --front:#26343b; --rail:#15252d; --shine:#ffb062;
+}
+[data-theme=night] {
+  --bg:#0c131a; --panel:#131f28; --edge:#293e4b; --tint:#1c303d;
+  --fg:#f2f8fa; --soft:#b7c8d1; --accent:#79dfd2; --signal:#ffc477;
+  --air:#13344e; --haze:#23728e; --light:#8acbd2; --sun:#e5f6fc;
+  --mountain:#346682; --snow:#92becb; --fold:#2a526a; --hill:#214659;
+  --far:#1b394e; --mid:#142e3f; --front:#102331; --rail:#081622; --shine:#ffbf73;
+}
+[data-theme=day] {
+  --bg:#f8f8f4; --panel:#fff; --edge:#d8dfdd; --tint:#e6f1ef;
+  --fg:#182a30; --soft:#475c64; --accent:#006962; --signal:#078774;
+  --air:#a3d7eb; --haze:#dbedf0; --light:#fff0c3; --sun:#fff9df;
+  --mountain:#91b4c4; --snow:#f3faf6; --fold:#80a8b8; --hill:#719da9;
+  --far:#5b8694; --mid:#436875; --front:#30505b; --rail:#203942; --shine:#ffe1a3;
+}
+.arrival,.express,.street,.cityscape,.trail,.overpass,.powerlines,.worksite,.barriers,.descent,
+.billboard .companion,.billboard:before,.billboard:after,#building:before,#building:after,
+#contact:after,#contact .closing:before,.motel-neon,.coast canvas,.surf {display:none}
+header {background:var(--bg);border-color:color-mix(in srgb,var(--edge) 64%,transparent)}
+.bar,.intro,.journey section,#contact .closing,footer {width:min(1160px,86%)}
+.brand {letter-spacing:-.045em;gap:10px}
+.brand img {height:auto}
+nav {display:flex;justify-content:space-between;width:min(40vw,510px)}
+nav a {padding:9px 0}
+nav a:before,nav a:after {display:none}
+nav a[aria-current]:after {display:block;inset:auto 0 0;width:100%;height:2px;transform:none;border:0;border-radius:1px;box-shadow:none}
+.settings>button {background:none;border-color:transparent}
+.settings .sound[aria-pressed=true] {border-color:transparent;color:var(--fg)}
+.settings .themes {margin-inline-start:5px}
+.themes button[aria-pressed=true] {background:var(--tint);color:var(--accent)}
+.btn,.btn.primary {height:48px;border-radius:12px;box-shadow:none}
+.btn.primary:hover {box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 14%,transparent)}
+.btn:active {transform:none}
+
+/* The illustration fills the right half of the hero, then moves below the intro on phones. */
+.hero {height:clamp(560px,49vw,840px)}
+.station,#contact .rooftop {
+  inset:auto 0 0 auto;width:max(100%,1060px);min-width:0;height:100%;aspect-ratio:auto;
+  transform:none;scale:none;mask-image:none;image-rendering:auto;
+  background:radial-gradient(ellipse 35% 52% at 77.4% 47%,var(--light),transparent 79%),
+    linear-gradient(var(--bg),var(--air) 20%,var(--haze) 47%,var(--light) 62%);
+}
+.station>svg,.rooftop>svg {display:block;width:100%;height:100%;stroke:none;fill:none;direction:ltr}
+.station>:not(svg),.rooftop>:not(svg,.cat){display:none}
+.hero:after {background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 96%,transparent) 22%,color-mix(in srgb,var(--bg) 79%,transparent) 36%,transparent 64%)}
+.stars {fill:#fff;opacity:.6}
+[data-theme=day] .stars {display:none}
+[data-theme=sunset] .stars {opacity:.28}
+.aureole {fill:var(--sun);opacity:.11}
+.sun {fill:var(--sun)}
+.wisps {fill:var(--sun);opacity:.33}
+.birds-far {stroke:var(--mid)}
+.ridge {fill:var(--mountain)}
+.snow {fill:var(--snow)}
+.folds {fill:var(--fold)}
+.hills {fill:var(--hill)}
+.tower {color:var(--mid);fill:currentColor}
+.distant {fill:var(--far)}
+.middle {fill:var(--mid)}
+.near {fill:var(--front)}
+.lights {fill:var(--shine);opacity:.75}
+[data-theme=day] .lights {opacity:.32}
+.viaduct {color:var(--rail);fill:currentColor}
+.foreground {fill:var(--bg)}
+[data-theme=day] .foreground {fill:#1d343b}
+.railcars {animation:rail 5s linear infinite}
+@keyframes rail {to{transform:translateX(260px)}}
+.intro {padding-bottom:4%}
+.meta {font:550 14px/1.5 Inter,Vazir,sans-serif;letter-spacing:.005em}
+.meta span {opacity:.55}
+.hero h1 {font-size:clamp(62px,7.5vw,116px);font-weight:720;letter-spacing:-.079em;line-height:1.06;margin:20px 0 9px}
+.hero h1 span {font:inherit;vertical-align:baseline;margin:0;animation:none}
+.intro .role {font:480 clamp(23px,2.4vw,38px)/1.35 Inter,Vazir,sans-serif;letter-spacing:-.045em;color:var(--fg)}
+.actions {margin-top:36px}
+
+/* Sections and project images */
+.journey {padding-block:clamp(54px,7vw,102px) 0}
+.journey section,#projects,#about,#building {
+  margin-block:0;padding:clamp(52px,6vw,92px) 0;background:none;
+  border:0;border-top:1px solid var(--edge);outline:none;border-radius:0;box-shadow:none;scroll-margin-top:0;
+}
+#about {padding-top:0;border-top:0}
+html:lang(en) :is(#project-title,#skill-title,.bio h2),#building-title {font-family:Inter,sans-serif;font-weight:680;letter-spacing:-.05em}
+html:lang(en) .bio h2,.eyebrow,#building-title {font:650 13px/1.55 Inter,Vazir,sans-serif;color:var(--accent);text-transform:uppercase;letter-spacing:.12em}
+.bio p:first-of-type {font-weight:580;line-height:1.35}
+.bio em,#skill-title em {color:inherit}
+.contributions {padding:22px;border:1px solid var(--edge);border-radius:18px;background:var(--panel)}
+.buildings {gap:4px;background:none;border-bottom:0;margin:12px 0}
+.buildings span,.buildings .lit {border-radius:4px;background:var(--edge)}
+.buildings .lit {background:var(--accent)}
+#projects .heading {margin-bottom:28px}
+#project-title,#projects .views,.controls,.billboard,.billboard .slides {background:none;box-shadow:none;outline:none;padding:0;border:0}
+.counter {color:var(--soft);font-size:14px}
+.billboard .slides {border:1px solid var(--edge);border-radius:24px;background:var(--panel)}
+.billboard article {background:var(--panel);grid-template-columns:1fr 1.16fr}
+.billboard .illustration,html:lang(fa) .billboard .illustration {
+  display:flex;align-items:center;justify-content:center;cursor:zoom-in;padding:7%;mask-image:none!important;
+  background:linear-gradient(145deg,#3a6872,#182d3b);border-radius:18px;margin:14px;width:auto;
+}
+.billboard .cosmic {background:linear-gradient(145deg,#476886,#192a37)}
+.billboard .watch {background:linear-gradient(145deg,#a47854,#3d3026)}
+.billboard .safeguard {background:linear-gradient(145deg,#3b7e72,#0c3736)}
+.billboard .illustration img {width:auto;height:auto;aspect-ratio:auto;max-width:100%;max-height:300px;object-fit:contain;mask-image:none;image-rendering:auto;border-radius:9px;box-shadow:0 14px 28px #03142065}
+.illustration:hover img {transform:scale(1.035)}
+.details,html:lang(fa) .details {padding:clamp(24px,3.1vw,48px)}
+.details p {min-height:0}
+.details .btn {height:42px}
+.countdown {height:2px;bottom:0;left:4%;width:92%}
+.dots [aria-pressed=true]:before {box-shadow:none}
+.controls {margin-top:20px}
+.icon {color:var(--fg)}
+.filters button {white-space:nowrap}
+#building {color:var(--fg);padding-inline:0}
+#building-title i {border-radius:50%;box-shadow:none;background:var(--signal)}
+.site-sign p,.tools-used,.film-strip,.film-strip button,.motel-key,.motel-key:hover {color:var(--soft)}
+.site-sign .btn {background:var(--accent);color:var(--on-accent)}
+.game-frame,.game-frame:hover {outline:none;border:0;box-shadow:none;border-radius:18px}
+.night-stills button {border-radius:5px}
+.night-stills button[aria-pressed=true] {box-shadow:0 0 0 2px var(--accent)}
+.props {background:#161d22;border:0;color:#fff;padding:22px;border-radius:18px}
+.props .motel-key {color:#ffd092}
+.tape-label,.key-tag text,.port-location h2 {font-family:Inter,Vazir,sans-serif}
+.blueprint {background:var(--panel);color:var(--fg);border:1px solid var(--edge);border-radius:14px}
+.blueprint summary span,.sheets p,.sheets>div:before {color:var(--soft)}
+.sheets h4 {color:var(--fg)}
+.sheets svg {color:var(--accent)}
+.coast {background:url(assets/low-tide/coast.webp) center/cover}
+.coast:after {background:linear-gradient(#061117ba,transparent 45%,#06111777);box-shadow:none}
+
+/* A second viewpoint on the same skyline. */
+#contact {height:clamp(510px,48vw,820px);min-height:0;align-items:center}
+#contact:before {background:linear-gradient(90deg,var(--bg) 3%,color-mix(in srgb,var(--bg) 85%,transparent) 33%,transparent 66%)}
+#contact .closing {padding:0;align-items:flex-start;flex-direction:column;text-align:start;gap:32px;text-shadow:none}
+#contact .closing h2 {max-width:50%;margin:0}
+.rooftop .cat {top:auto;bottom:15%;left:70%;width:7%;height:auto;aspect-ratio:52/46}
+.cat svg {fill:#091116}
+.cat .tail {stroke:#091116;stroke-linecap:round}
+.cat:before {display:none}
+
+@media(max-width:1100px){
+  .bar,.intro,.journey section,#contact .closing,footer {width:90%}
+  nav {width:41vw}
+  .station,#contact .rooftop {right:-42px}
+  .hero:after,#contact:before {background:linear-gradient(90deg,var(--bg),color-mix(in srgb,var(--bg) 89%,transparent) 35%,transparent 67%)}
+}
+@media(max-width:900px){
+  nav {width:47vw}
+  .station,#contact .rooftop {right:-108px}
+  .billboard article {grid-template-columns:1fr 1fr}
+  .hero h1 {font-size:7.8vw}
+  #about {grid-template-columns:1.25fr 1fr;gap:5%}
+  .contributions {padding:16px}
+}
+@media(max-width:780px){
+  nav {width:100%;bottom:6px}
+  nav a {padding:9px 0}
+  .hero,#contact {height:auto;align-items:start;--scene:clamp(300px,76vw,450px)}
+  .station,#contact .rooftop {height:var(--scene);width:calc(var(--scene) * 2);right:min(0px,calc(50% - var(--scene) * .65))}
+  .hero:after,#contact:before {inset:auto 0 0;height:var(--scene);background:linear-gradient(var(--bg),transparent 19%)}
+  .intro,#contact .closing {padding:clamp(34px,8vw,56px) 0 var(--scene);align-items:center;text-align:center;gap:24px}
+  #contact .closing h2 {max-width:100%;font-size:clamp(30px,7vw,42px)}
+  .meta,.intro .actions,html:lang(fa) :is(.meta,.intro .actions) {justify-content:center}
+  html:lang(fa) .intro :is(h1,.role) {text-align:center}
+  html:lang(fa) .closing h2 {margin:0;text-align:center}
+  .hero h1 {font-size:clamp(50px,14.3vw,80px);margin:14px 0 6px}
+  .intro .role {font-size:clamp(20px,5vw,26px)}
+  .meta {font-size:13px}
+  .actions {margin-top:26px}
+  .btn,.btn.primary {height:44px}
+  .billboard .illustration img {max-height:180px}
+  .details,html:lang(fa) .details {padding:19px}
+  .props {padding:16px}
+  .billboard .illustration,html:lang(fa) .billboard .illustration {max-height:235px;margin:10px;border-radius:14px}
+}
+@media(max-width:420px){
+  .settings .themes {margin:0}
+  .brand span {display:block;font-size:15px}
+  .brand {gap:6px}
+  .details .btn {padding-inline:12px}
+  .intro .btn {padding-inline:13px}
+  .eyebrow,#building-title,html:lang(en) .bio h2 {font-size:12px}
+}
+@media(max-width:360px){.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.railcars{animation:none}}

@@ -133,13 +133,13 @@ const citySound = (() => {
   document.addEventListener('visibilitychange',()=>{
     if (document.hidden) { ctx?.suspend(); announcement?.pause(); }
     else if (ctx && interval) ctx.resume().then(()=>mix(false)).catch(()=>{});
-    else start();
+    else if (ctx) start();
   });
   function travel(next) {
     if (next === scene) return;
     scene = next;
+    // The first user gesture creates the audio graph and its five-second buffer.
     if (ctx) mix();
-    else start();
   }
   return {travel, mix, tone, meow};
 })();

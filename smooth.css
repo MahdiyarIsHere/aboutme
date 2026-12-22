@@ -1,0 +1,50 @@
+/* ?style=smooth keeps the original layout, animation names and scene order. */
+:root{--picture:var(--art-station-sunset);--skyline:var(--art-horizon-sunset)}
+[data-theme=day]{--picture:var(--art-station-day);--skyline:var(--art-horizon-day)}
+[data-theme=night]{--picture:var(--art-station-night);--skyline:var(--art-horizon-night)}
+.station,.layer,.rooftop,.ascent,.overpass,.powerlines,.street,.alley,.illustration img,.express,.coast canvas{image-rendering:auto}
+html:lang(en) :is(#project-title,#skill-title,.bio h2,#building-title,.paper b),.cat:after,.key-tag text,.tape-label,.port-location h2,.motel-neon b{font-family:Inter,Vazir,sans-serif}
+html:lang(en) :is(#project-title,#skill-title,.bio h2){font-weight:720;letter-spacing:-.04em}
+.cat[data-pose=sleep]:not(.happy):after{font-family:Inter,sans-serif}
+.paper{animation-timing-function:cubic-bezier(.35,0,.25,1)}
+.station .clouds{background-image:var(--art-clouds)}
+.rooftop .clouds{background-image:none}
+.windows{background-image:var(--art-windows);animation-timing-function:ease-in-out}
+.train>div,.express{background-image:url(assets/smooth/metro.svg)}
+.shops{background-image:var(--art-shops)}
+.shops .walker{background-image:none;overflow:hidden;animation-name:walk;--stride:var(--art-walker0)}
+.walker:nth-child(2){--stride:var(--art-walker1)}
+.walker:nth-child(3){--stride:var(--art-walker2)}
+.walker:before{content:'';position:absolute;inset:0;width:1600%;background:var(--stride) 0 0/100% 100%;animation:stride .68s steps(16) infinite}
+.walker:nth-child(2):before{animation-delay:-.3s;animation-duration:.5s}
+.walker:nth-child(3):before{animation-delay:-.45s;animation-duration:.72s}
+@keyframes stride{to{transform:translateX(-100%)}}
+.cab,.traffic i{background-image:url(assets/smooth/cab.svg)}
+.tea i{border-radius:100%;filter:blur(1px)}
+.ascent .district{background-image:var(--art-district)}
+.ascent .apartments,.ascent:after{background-image:var(--art-apartments)}
+.overpass{background-image:var(--art-overpass)}
+.traffic{translate:0 11%}
+.powerlines{background-image:var(--art-wires)}
+.flock i{clip-path:none;mask:var(--art-swift) center/100% 100% no-repeat}
+.flock.happy i{animation-timing-function:ease-in-out}
+.weather i{border-radius:100% 0;box-shadow:inset 0 1px #ffe0a8}
+.buildings span{border-radius:3px 3px 0 0}
+.effect i,.arc,.arc i,.crane i:first-child:after,.barriers i:after,#building-title i{border-radius:12px}
+.illustration{background:#0c1923}
+.billboard .companion{transform:translateY(13%)}
+.cat svg,.alley .cat:before,.rooftop .cat:before{transition-timing-function:ease-in-out}
+.cat .tail{position:absolute;inset:0;overflow:visible;stroke-linecap:round;animation-timing-function:ease-in-out}
+.cat:is(.happy,[data-pose=chase]) .tail{transform-origin:70% bottom}
+.cat[data-pose=chase]:not(.happy) .butterfly{animation-timing-function:ease-in-out,ease}
+.welding-arm,.signal-arm,.arc i,.tea.happy i,.puddles,.shimmer,.lanterns{animation-timing-function:ease-in-out}
+.playing .spools i{animation-timing-function:linear}
+.sky{background-image:var(--art-roof-sunset)}
+.city{background-image:var(--art-city-sunset)}
+[data-theme=day] .rooftop .sky{background:var(--art-roof-day) center/100% 100%}
+[data-theme=day] .rooftop .city{background-image:var(--art-city-day)}
+[data-theme=night] .rooftop .sky{background-image:var(--art-roof-night)}
+[data-theme=night] .rooftop .city{background-image:var(--art-city-night)}
+.coast canvas{left:0;width:100%;background:var(--art-coast) center 72%/cover}
+@media(max-aspect-ratio:1/1){.coast canvas{background-image:var(--art-coast-portrait)}}
+.coast:after{background:linear-gradient(#0c1420b0,transparent 44% 72%,#0d1014be)}

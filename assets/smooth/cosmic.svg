@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 160">
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#2c5067"/><stop offset="1" stop-color="#0c1923"/></radialGradient>
+    <radialGradient id="planet" cx=".25" cy=".1" r=".9"><stop stop-color="#fff5bd"/><stop offset=".45" stop-color="#f59565"/><stop offset=".8" stop-color="#b35f4f"/><stop offset="1" stop-color="#412f35"/></radialGradient>
+    <pattern id="stars" width="83" height="63" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><g fill="#ffd5aa"><circle cx="10" cy="6" r="1"/><circle cx="56" cy="57" r=".7"/><circle cx="39" cy="27" r="1"/><circle cx="7" cy="43" r=".6"/><circle cx="52" cy="12" r=".45"/><path d="M74 27q0 4 3 4-3 0-3 4 0-4-3-4 3 0 3-4"/></g></pattern>
+    <clipPath id="surface"><circle r="48"/></clipPath>
+    <g id="rings" fill="none" stroke="#ffab74"><ellipse rx="97" ry="17" stroke-width="3"/><ellipse rx="91" ry="14" stroke="#ffe2a3" stroke-width="2.5"/><ellipse rx="102" ry="19" stroke="#cc7160"/></g>
+  </defs>
+  <rect width="384" height="160" fill="url(#sky)"/><rect width="384" height="160" fill="url(#stars)"/>
+  <g transform="translate(192 80) rotate(-19)"><use href="#rings"/><circle r="48" fill="url(#planet)"/>
+    <g clip-path="url(#surface)" fill="none" opacity=".45" stroke="#f9a773">
+      <path d="M-60-33Q0-23 60-33M-60-26Q0-17 60-26M-60 1Q0 10 60 1M-60 26Q0 32 60 26" stroke-width="3"/>
+      <path d="M-60-12Q0 0 60-12M-60 21Q0 27 60 21" stroke="#aa4e47" stroke-width="6"/>
+    </g>
+    <clipPath id="front"><rect x="-110" width="220" height="25"/></clipPath><use href="#rings" clip-path="url(#front)"/>
+  </g>
+  <g fill="url(#planet)"><circle cx="103" cy="44" r="6"/><circle cx="308" cy="38" r="11"/><circle cx="78" cy="120" r="7"/></g>
+</svg>

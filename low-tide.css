@@ -1,11 +1,11 @@
 /* The crew and the rig share a beam immediately above the studio. */
 .worksite{--worker:clamp(46px,5.3vw,88px)}
-.far-crane{right:auto;left:3%;bottom:22%;width:48%;height:75%;scale:-1 1;color:#bd7576;opacity:.82}
+.far-crane{right:auto;left:3%;bottom:22%;width:48%;height:75%;scale:-1 1;color:#c28a5c;opacity:.82}
 .crane i:last-child{animation:hoist 6s ease-in-out infinite alternate,trolley 10s ease-in-out infinite alternate}
 .far-crane i:last-child{animation-delay:-3s;animation-duration:4s,10s}
 @keyframes trolley{to{translate:8vw}}
-.steel-beam{position:absolute;bottom:0;left:6%;right:6%;height:14px;border-block:3px solid #b36a6d;background:#412742;box-shadow:0 5px #100e24}
-.crew{position:absolute;bottom:100%;width:var(--worker);height:auto;stroke:none;overflow:visible;filter:drop-shadow(2px 2px #150f22)}
+.steel-beam{position:absolute;bottom:0;left:6%;right:6%;height:14px;border-block:3px solid #c28a5c;background:#33291f;box-shadow:0 5px #0b0907}
+.crew{position:absolute;bottom:100%;width:var(--worker);height:auto;stroke:none;overflow:visible;filter:drop-shadow(2px 2px #0b0907)}
 .welder{left:14%}
 .foreman{right:29%;width:calc(var(--worker)*.82)}
 .signal-arm,.welding-arm{transform-box:fill-box;transform-origin:85% 80%;animation:signal 3.6s steps(5) infinite}
@@ -24,18 +24,19 @@
 @keyframes spatter{0%{opacity:1}42%{transform:translate(calc(.55 * var(--x)),var(--y))}100%{transform:translate(var(--x),25px);opacity:0}}
 
 /* Projector and film transport. */
-#building{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);padding:clamp(30px,3.25vw,48px);gap:26px 5%;background:radial-gradient(ellipse at 88% 15%,#41293877,transparent 58%),#18172a;scroll-margin-top:clamp(110px,15svh,168px)}
+#building{grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);padding:clamp(30px,3.25vw,48px);gap:26px 5%;background:radial-gradient(ellipse at 88% 15%,#6b442766,transparent 58%),#171614;scroll-margin-top:clamp(110px,15svh,168px)}
 .screening,.props,.transport,.recorder,.blueprint{min-width:0}
 .game-frame{width:100%;overflow:hidden}
-.game-frame img{aspect-ratio:8/5}
+.game-frame img{aspect-ratio:8/5;object-fit:cover}
 .game-frame,dialog:has(.game-nav:not([hidden])) .image-frame:not(.zoomed){touch-action:pan-y pinch-zoom}
 .night-stills{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(2px,.45vw,7px);margin-top:15px}
-.night-stills button{width:100%;aspect-ratio:8/5;min-height:26px;background:url(assets/low-tide/strip.webp) no-repeat;background-size:300% 300%;opacity:.64;border-radius:2px;transition:opacity .2s}
+.night-stills button{width:100%;aspect-ratio:8/5;min-height:26px;background-repeat:no-repeat;background-size:300% 300%;opacity:.64;border-radius:2px;transition:opacity .2s}
+.night-stills.ready button{background-image:url(assets/low-tide/strip.webp)}
 .night-stills button:is(:hover,:focus-visible,[aria-pressed=true]){opacity:1}
 .night-stills button[aria-pressed=true]{box-shadow:0 0 0 2px #ffbd70}
 .film-strip{display:flex;align-items:center;justify-content:space-between;font:500 12px Mono,monospace;color:#ffd9a7;margin-top:4px}
 .film-strip button{display:grid;place-items:center;width:42px;height:38px;color:#ffbd70;border-radius:5px}
-.film-strip button:hover,.film-strip button:focus-visible{background:#56364a}
+.film-strip button:hover,.film-strip button:focus-visible{background:#3a2f24}
 .film-strip span{text-align:center;unicode-bidi:plaintext}
 .image-frame{position:relative}
 .last-still{position:absolute;inset:0;background-repeat:no-repeat;background-size:contain;background-position:center;pointer-events:none}
@@ -46,36 +47,36 @@
 @keyframes dolly{from{transform:scale(1.07);filter:brightness(.65)}to{transform:scale(1);filter:none}}
 
 /* Side A, with physical reels, transport keys and a running tape counter. */
-.props{grid-column:1/-1;border-block:1px solid #644053;background:linear-gradient(95deg,#0d0e1f,#251d30);display:grid;grid-template-columns:minmax(0,1fr) 20%;align-items:center;gap:20px;padding:20px 2%}
+.props{grid-column:1/-1;border-block:1px solid #5a4632;background:linear-gradient(95deg,#121211,#211c17);display:grid;grid-template-columns:minmax(0,1fr) 20%;align-items:center;gap:20px;padding:20px 2%}
 .recorder{display:flex;align-items:center;gap:clamp(18px,2.5vw,40px)}
-.cassette{position:relative;isolation:isolate;flex:0 0 clamp(135px,15vw,197px);aspect-ratio:1.55;background:#302a38;border:4px solid #0b0915;outline:1px solid #716060;box-shadow:inset 0 3px #4e4854,0 7px 0 #090912;transform:rotate(-4deg);border-radius:7px;color:#21162a;container-type:inline-size}
-.cassette:before{content:'';position:absolute;inset:8%;background:linear-gradient(#ffdf9e 0 36%,#e78f5b 36% 45%,#ca5152 45% 62%,#faab68 62% 74%,#ffda94 74%);border-radius:5px;border:2px solid #1c1525}
+.cassette{position:relative;isolation:isolate;flex:0 0 clamp(135px,15vw,197px);aspect-ratio:1.55;background:#2e2822;border:4px solid #0a0908;outline:1px solid #7a6852;box-shadow:inset 0 3px #51463a,0 7px 0 #090807;transform:rotate(-4deg);border-radius:7px;color:#1c1409;container-type:inline-size}
+.cassette:before{content:'';position:absolute;inset:8%;background:linear-gradient(#ffdf9e 0 36%,#e78f5b 36% 45%,#ca5152 45% 62%,#faab68 62% 74%,#ffda94 74%);border-radius:5px;border:2px solid #1c140c}
 .cassette:after{content:'';position:absolute;inset:3px;background:radial-gradient(circle at 2px 2px,#b09880 1.6px,transparent 2px) 0 0 / calc(100% - 4px) calc(100% - 4px)}
 .tape-label{position:absolute;top:13%;left:13%;font:700 7cqw Pixel,monospace}
-.tape-label b{padding:0 3px;background:#302737;color:#ffe09f;margin-right:2px}
-.spools{position:absolute;inset:38% 15% 30%;border:2px solid #674452;border-radius:30px;background:#1b1625;display:flex;align-items:center;justify-content:space-around}
-.spools i{width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#181525 39%,transparent 40%),repeating-conic-gradient(#f4daa6 0deg 32deg,#6e6062 32deg 60deg);border:2px solid #f4daa6}
+.tape-label b{padding:0 3px;background:#3a2c1e;color:#ffe09f;margin-right:2px}
+.spools{position:absolute;inset:38% 15% 30%;border:2px solid #6a543a;border-radius:30px;background:#1a1510;display:flex;align-items:center;justify-content:space-around}
+.spools i{width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#15110d 39%,transparent 40%),repeating-conic-gradient(#f4daa6 0deg 32deg,#6e6062 32deg 60deg);border:2px solid #f4daa6}
 .spools span{background:repeating-linear-gradient(90deg,#655858 0 2px,#9b8580 2px 3px);width:30%;height:55%}
 .playing .spools i{animation:spin-tape 1.75s steps(18) infinite}
 @keyframes spin-tape{to{transform:rotate(360deg)}}
-.tape-base{position:absolute;bottom:0;left:16%;height:21%;width:68%;background:linear-gradient(#49414c,#292632);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-top:2px solid #66606b}
-.tape-base:before{content:'';position:absolute;inset:25% 12%;background:radial-gradient(circle at 7% 50%,#100d1b 6%,transparent 7%),radial-gradient(circle at 93% 50%,#100d1b 6%,transparent 7%)}
+.tape-base{position:absolute;bottom:0;left:16%;height:21%;width:68%;background:linear-gradient(#4c4237,#262019);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-top:2px solid #6a5b4a}
+.tape-base:before{content:'';position:absolute;inset:25% 12%;background:radial-gradient(circle at 7% 50%,#0d0a08 6%,transparent 7%),radial-gradient(circle at 93% 50%,#0d0a08 6%,transparent 7%)}
 .transport{flex:auto}
 .recorder-head,.tape-buttons{display:flex;align-items:center;justify-content:space-between;gap:9px}
 .recorder-head strong{font-size:16px}
 .timecode{color:#f9c484;font:500 12px Mono,monospace}
 .tape-buttons{margin:10px 0 12px}
-.tape-buttons button{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:40px;height:38px;background:#383043;border:1px solid #73586a;box-shadow:0 3px #0b0814;border-radius:5px;color:#ffe6bc;font-size:13px;font-weight:650}
-.tape-buttons .play-tape{background:#ffbd70;color:#241625;padding-inline:11px;min-width:106px}
+.tape-buttons button{display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-width:40px;height:38px;background:#383029;border:1px solid #756049;box-shadow:0 3px #090706;border-radius:5px;color:#ffe6bc;font-size:13px;font-weight:650}
+.tape-buttons .play-tape{background:#efb56c;color:#1c1409;padding-inline:11px;min-width:106px}
 .tape-buttons button:hover{filter:brightness(1.12)}
 .tape-buttons button:active{transform:translateY(2px);box-shadow:none}
 .tape-buttons svg{width:16px;height:16px}
-.seek{appearance:none;flex:1;width:100%;min-width:0;height:36px;margin:0 5px;cursor:pointer;background:linear-gradient(to right,#ffb965 var(--played),#624458 var(--played)) center/100% 4px no-repeat;accent-color:#ffb965}
+.seek{appearance:none;flex:1;width:100%;min-width:0;height:36px;margin:0 5px;cursor:pointer;background:linear-gradient(to right,#efb56c var(--played),#4d4034 var(--played)) center/100% 4px no-repeat;accent-color:#efb56c}
 .seek::-webkit-slider-thumb{appearance:none;background:#ffcd8c;width:10px;height:18px;border-radius:2px}
-.tape-caption{font-size:14px;color:#dacbd4;line-height:1.55;min-height:3.1em}
+.tape-caption{font-size:14px;color:#d7cabb;line-height:1.55;min-height:3.1em}
 .playing .tape-caption{color:#fff2db}
 .motel-key{display:flex;align-items:center;flex-direction:column;position:relative;isolation:isolate;gap:4px;font-size:13px;color:#ffcd91;font-weight:600}
-.motel-key svg{width:100%;max-width:154px;height:auto;stroke:none;overflow:visible;filter:drop-shadow(3px 6px 0 #120f20)}
+.motel-key svg{width:100%;max-width:154px;height:auto;stroke:none;overflow:visible;filter:drop-shadow(3px 6px 0 #0a0807)}
 .key-tag,.brass{transform-origin:93px 24px;transition:transform .38s cubic-bezier(.2,.8,.3,1.25)}
 .brass{transform:rotate(16deg);transform-origin:46px 31px}
 .motel-key:is(:hover,:focus-visible,.turned) .key-tag{transform:rotate(-17deg)}
@@ -104,30 +105,30 @@
 :lang(fa) .film-strip span{unicode-bidi:normal}
 
 /* The motel key unlocks a temporary view of the Gulf coast. */
-#port-mercy{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;background:#0f1327;color:#fff4d4;isolation:isolate}
+#port-mercy{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0;background:#101418;color:#fff4d4;isolation:isolate}
 #port-mercy[open]{animation:iris-in .8s ease both}
 @keyframes iris-in{from{clip-path:circle(0% at 70% 62%);filter:sepia(1)}to{clip-path:circle(130% at 70% 62%);filter:sepia(0)}}
-#port-mercy::backdrop{background:#08091c55}
+#port-mercy::backdrop{background:#07080a66}
 .coast{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .coast canvas{position:absolute;width:100%;height:100%;image-rendering:pixelated;animation:coastal-pan 18s ease-out both}
 @keyframes coastal-pan{from{transform:scale(1.16)}to{transform:scale(1)}}
-.coast:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0a0e28b0,transparent 44% 72%,#100c20be),repeating-linear-gradient(transparent 0 3px,#1113271c 3px 4px);box-shadow:inset 0 0 12vw #0f1220a3}
+.coast:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0c1420b0,transparent 44% 72%,#0d1014be),repeating-linear-gradient(transparent 0 3px,#11161b1c 3px 4px);box-shadow:inset 0 0 12vw #0b1116a3}
 .surf{position:absolute;inset:72% 17% 16% 36%;background:repeating-linear-gradient(175deg,transparent 0 7px,#ffe29380 7px 9px,transparent 9px 15px);mask-image:radial-gradient(ellipse,#000,transparent 65%);animation:tide 2.8s ease-in-out infinite alternate}
 @keyframes tide{from{opacity:.15;translate:-2%}to{opacity:.9;translate:3%}}
-.motel-neon{position:absolute;inset:33% auto auto 9%;padding:1vw 2vw;background:#172337;border:5px solid #db6b57;outline:4px solid #172337;border-radius:6px;box-shadow:inset 0 0 0 2px #ffce92,0 0 25px #ff775f85;transform:rotate(-5deg);text-align:center}
-.motel-neon:before,.motel-neon:after{content:'';position:absolute;top:calc(100% + 8px);left:24%;height:55vh;width:10px;background:#232033;box-shadow:4px 0 #0e1729}
+.motel-neon{position:absolute;inset:33% auto auto 9%;padding:1vw 2vw;background:#14262b;border:5px solid #db6b57;outline:4px solid #14262b;border-radius:6px;box-shadow:inset 0 0 0 2px #ffce92,0 0 25px #ff775f85;transform:rotate(-5deg);text-align:center}
+.motel-neon:before,.motel-neon:after{content:'';position:absolute;top:calc(100% + 8px);left:24%;height:55vh;width:10px;background:#1d2326;box-shadow:4px 0 #0c1418}
 .motel-neon:after{left:74%}
 .motel-neon b,.motel-neon span,.motel-neon small{display:block;line-height:1.1}
 .motel-neon b{font:italic 600 clamp(32px,5vw,95px) Pixel,Vazir,monospace;color:#ffe9ae;text-shadow:2px 3px #cf5248,0 0 13px #ffa363}
 .motel-neon span{font:600 clamp(27px,3vw,74px) Mono,monospace;letter-spacing:.18em;color:#8eedee;text-shadow:0 0 12px #6feaea}
 .motel-neon small{font:600 clamp(15px,1.6vw,32px) Mono,monospace;color:#ff816a;text-shadow:0 0 10px #ff462c;animation:vacancy 4.1s steps(1) infinite}
 @keyframes vacancy{0%,79%,87%{opacity:1}82%{opacity:.3}}
-.port-location{position:absolute;top:10%;inset-inline:7%;text-shadow:0 3px #111833}
+.port-location{position:absolute;top:10%;inset-inline:7%;text-shadow:0 3px #10151a}
 .port-location span{font:600 clamp(14px,1.5vw,28px) Mono,monospace;letter-spacing:.05em}
 .port-location h2{font:600 clamp(52px,7vw,130px)/1 Pixel,monospace;letter-spacing:-.035em;margin-top:8px}
 #port-mercy:lang(fa) .port-location>*{font-family:Vazir,sans-serif;letter-spacing:0}
-.return-city{display:flex;align-items:center;gap:10px;position:absolute;inset-inline-end:6%;bottom:7%;background:#13152cea;border:1px solid #ffbe79;padding:12px 19px;border-radius:5px;color:#ffdfac}
-.return-city:hover{background:#362340}
+.return-city{display:flex;align-items:center;gap:10px;position:absolute;inset-inline-end:6%;bottom:7%;background:#121619ea;border:1px solid #ffbe79;padding:12px 19px;border-radius:5px;color:#ffdfac}
+.return-city:hover{background:#2a2b24}
 .return-city:lang(en) svg{transform:rotate(180deg)}
 .port-timer{position:absolute;inset:auto 0 0;height:4px;background:#ffcb8e;transform-origin:left;animation:count-port 18s linear forwards}
 @keyframes count-port{to{transform:scaleX(0)}}
@@ -172,7 +173,7 @@
 }
 @media(max-width:480px){
   .blueprint summary span{display:none}
-  .game-frame{box-shadow:4px 4px #100e1b}
+  .game-frame{box-shadow:4px 4px #0a0908}
   .film-strip button{width:32px}
   .sheets svg{width:100%;float:none;margin:0}
   .motel-key{font-size:11px}

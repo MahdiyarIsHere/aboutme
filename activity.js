@@ -3,8 +3,8 @@ const activity = (() => {
   const key = 'mahdiyar-contributions-v1';
   const hour = 3600000;
   const day = 24 * hour;
-  let calendar = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,6,4,2,0,39,38,90,81,29,1,1,0,0].map((count,i) => ({
-    date:new Date(Date.UTC(2026,10,19+i)).toISOString().slice(0,10), count
+  let calendar = [0,0,0,0,0,0,0,0,0,0,1,0,2,6,4,2,0,39,38,90,81,29,1,1,0,1,3,0,0,0].map((count,i) => ({
+    date:new Date(Date.UTC(2026,10,23+i)).toISOString().slice(0,10), count
   }));
   function valid(entries) {
     return Array.isArray(entries) && entries.length === 30 && entries.every((entry,i) =>
@@ -38,7 +38,7 @@ const activity = (() => {
     if (document.hidden || Date.now()-lastUpdate < hour) return;
     lastUpdate = Date.now();
     try {
-      const response = await fetch('https://github-contributions-api.jogruber.de/v4/calledLifelss?y=last', {
+      const response = await fetch('https://github-contributions-api.jogruber.de/v4/MahdiyarIsHere?y=last', {
         signal:AbortSignal.timeout(7000), referrerPolicy:'no-referrer'
       });
       if (!response.ok) return;

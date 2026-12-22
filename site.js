@@ -4,20 +4,19 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 900px), (pointer: coarse)');
 const icon = name => `<svg aria-hidden="true"><use href="#${name}"/></svg>`;
 const root = document.documentElement;
+const modern = root.dataset.style === 'modern';
+const smooth = root.dataset.style === 'smooth';
 const clocks = ['en-US','fa-IR'].map(locale=>new Intl.DateTimeFormat(locale,{timeZone:'Asia/Tehran',hour:'numeric',minute:'2-digit'}));
-let mode = 'auto', lightingReady = false;
-try { mode = localStorage.getItem('mahdiyar-lighting') || mode; } catch {}
+let lightingReady = false;
 function lightStation() {
   const now = new Date();
   $('time').textContent = clocks[Number(persian)].format(now);
   $('time').dateTime = now.toISOString();
-  const hour = Number(now.toLocaleString('en-GB', { timeZone:'Asia/Tehran', hour:'2-digit', hourCycle:'h23' }));
-  const localMode = hour >= 6 && hour < 16 ? 'day' : hour >= 16 && hour < 20 ? 'sunset' : 'night';
-  const theme = mode === 'auto' ? localMode : mode;
+  const theme = lightingAt(now);
   if (theme !== root.dataset.theme) {
     // Fade just the three skies. They stay attached to their moving layers
     // even if the visitor scrolls during the change of light.
-    if (lightingReady && !reduced.matches && !mobile.matches) {
+    if (!modern && lightingReady && !reduced.matches && !mobile.matches) {
       for (const layer of all('.backdrop,.horizon,.sky')) {
         const sky = document.createElement('span');
         sky.className = 'layer old-sky';
@@ -27,6 +26,7 @@ function lightStation() {
         fade.onfinish = () => sky.remove();
       }
     }
+    window.prepareLighting?.(theme);
     root.dataset.theme = theme;
   }
   lightingReady = true;
@@ -65,7 +65,7 @@ function badge(name) {
   const key = badges[name] || name.toLowerCase();
   const logo = {Whisper:'wave','sing-box':'box','yt-dlp':'media'}[name];
   const path = logo ? `${logo}.svg` : `${key}.${name==='Linux'?'png':'svg'}`;
-  return `<img src="assets/languages/${path}" alt="">${name}`;
+  return `<img loading="lazy" src="assets/languages/${path}" alt="">${name}`;
 }
 
 const slides = $('.slides');
@@ -121,6 +121,7 @@ function renderBillboards() {
   projects.forEach(createBillboard);
   showProject(current);
 }
+const previewImage = key => `assets/${key}-preview.${key==='connective'?'jpg':'webp'}`;
 function createBillboard(project,i) {
   const {name, key, type, desc, repo, live, stack} = project;
   const notes = projectNotes[key];
@@ -128,9 +129,9 @@ function createBillboard(project,i) {
   slide.setAttribute('aria-label', `${number(i+1)} ${t('of','از')} ${number(projects.length)}, ${name}`);
   slide.setAttribute('aria-roledescription',t('slide','اسلاید'));
   slide.innerHTML = `
-    <button class="illustration ${key}" aria-label="${t('Animate','پویانمایی')} ${name}">
-      <img src="assets/${key}.png" alt="" draggable="false">
-      <span class="effect" aria-hidden="true">${key==='jarvis' ? '<i></i>'.repeat(7) : ''}</span>
+    <button class="illustration ${key}" aria-label="${modern?t('Preview','پیش‌نمایش'):t('Animate','پویانمایی')} ${name}">
+      <img loading="lazy" src="${modern ? previewImage(key) : smooth ? `assets/smooth/${key}.svg` : `assets/${key}.png`}" alt="" draggable="false">
+      ${modern ? '' : `<span class="effect" aria-hidden="true">${key==='jarvis' ? '<i></i>'.repeat(7) : ''}</span>`}
     </button>
     <div class="details">
       <span class="eyebrow">${t(type,notes.type)}</span><h3 dir="ltr">${name}</h3><p>${t(desc,notes.desc)}</p>
@@ -142,7 +143,7 @@ function createBillboard(project,i) {
       <div class="project-links">
         <button class="btn primary preview">${t('Preview','پیش‌نمایش')} ${icon('grid')}</button>
         ${live?`<a href="${live}" target="_blank" rel="noopener">${t('Live demo','دموی زنده')} ${icon('external')}</a>`:''}
-        <a href="https://github.com/calledLifelss/${repo}" target="_blank" rel="noopener">${t('Source code','کد منبع')} ${icon('external')}</a>
+        <a href="https://github.com/MahdiyarIsHere/${repo}" target="_blank" rel="noopener">${t('Source code','کد منبع')} ${icon('external')}</a>
       </div>
     </div>`;
   const learn = slide.querySelector('.learn'), note = slide.querySelector('.note');
@@ -152,12 +153,12 @@ function createBillboard(project,i) {
     scheduleProject();
   };
   const art = slide.querySelector('.illustration');
-  art.onclick = () => {
+  art.onclick = modern ? () => openPreview(project) : () => {
     art.classList.toggle('lit-up');
     art.setAttribute('aria-pressed',art.classList.contains('lit-up'));
     scheduleProject();
   };
-  art.setAttribute('aria-pressed','false');
+  if (!modern) art.setAttribute('aria-pressed','false');
   slide.querySelector('.preview').onclick = () => openPreview(project);
   slides.append(slide);
   const dot = document.createElement('button');
@@ -222,7 +223,7 @@ function openPreview({key,name,preview}) {
   $('.game-nav').hidden = true;
   const img = frame.querySelector('img');
   img.alt = `${name} — ${t(preview,projectNotes[key].preview)}`;
-  img.src = `assets/${key}-preview.${key==='connective'?'jpg':'webp'}`;
+  img.src = previewImage(key);
   $('#preview-title').textContent = img.alt;
   zoom(false);
   dialog.showModal();
@@ -261,7 +262,7 @@ function skillInfo(name) {
     matches.append(link);
   }
   if (['Pillow','NumPy','Python'].includes(name)) {
-    matches.insertAdjacentHTML('beforeend',`<a href="https://github.com/calledLifelss/calledLifelss/blob/main/banner.py" target="_blank" rel="noopener">${t('GitHub skyline','خط آسمان گیت‌هاب')} ↗</a>`);
+    matches.insertAdjacentHTML('beforeend',`<a href="https://github.com/MahdiyarIsHere/calledLifelss/blob/main/banner.py" target="_blank" rel="noopener">${t('GitHub skyline','خط آسمان گیت‌هاب')} ↗</a>`);
   }
 }
 function setControl(button,label,symbol) {
@@ -352,6 +353,7 @@ const links = all('nav a');
 const street = $('.street');
 const weather = $('.weather');
 function setWeather() {
+  if (modern) return;
   const count = mobile.matches ? 10 : 68;
   weather.replaceChildren();
   for (let i=0;i<count;i++) {
@@ -372,7 +374,7 @@ for (const node of all('.hero,.street,.ascent,.overpass,#projects,#tray,.worksit
   scenes.observe(node);
 }
 
-let length = 0, raf = null, layout, activeSection;
+let length = 0, raf = null, layout, activeSection, lastRouteProgress;
 const clamp = n => Math.min(1, Math.max(0,n));
 function track() {
   const w = journey.clientWidth;
@@ -391,6 +393,7 @@ function track() {
     descentTop:descent.getBoundingClientRect().top+y, descentHeight:descent.offsetHeight,
     pageHeight:root.scrollHeight
   };
+  if (modern) return schedule();
   const path = `M${mid} ${entry-12} C${mid+50} ${entry+15} ${right} ${a-20} ${right} ${a+65}
     V${b-60} Q${right} ${b} ${right-65} ${b} C${mid} ${b-30} ${mid} ${b+30} ${x+65} ${b}
     Q${x} ${b} ${x} ${b+60} V${c-60} Q${x} ${c} ${x+65} ${c}
@@ -399,6 +402,7 @@ function track() {
     V${h-68} C${x} ${h+6} ${mid-60} ${h-38} ${mid} ${h-22}`;
   $('.route').setAttribute('d',path);
   line.setAttribute('d',path);
+  lastRouteProgress = undefined;
   if (!mobile.matches && !reduced.matches) length = line.getTotalLength();
   const locations = [[mid,entry-12],[right,a+70],[x,b+70],[right,c+70],[x,d+70],[mid,h-22]];
   stops.forEach((stop,i) => {
@@ -411,6 +415,18 @@ function track() {
 function motion() {
   raf = null;
   const y = scrollY, h = innerHeight, bottom = layout.pageHeight-h;
+  const position = y-layout.journeyTop-layout.streetHeight;
+  // Query the SVG before writing styles. The route has a fixed start and end
+  // while the metro and rooftop are moving, so skip the repeated path scans.
+  if (!modern && !mobile.matches && !reduced.matches) {
+    const progress = clamp((position+h*.62) / Math.max(1,layout.journeyHeight-layout.streetHeight));
+    if (progress !== lastRouteProgress) {
+      lastRouteProgress = progress;
+      const point = line.getPointAtLength(length * progress);
+      line.style.strokeDashoffset = 1-progress;
+      spark.setAttribute('transform',`translate(${point.x} ${point.y})`);
+    }
+  }
   let active = 'top';
   for (let i=0;i<sections.length;i++) if (layout.sectionTops[i] < y+h*.4) active = sections[i].id;
   if (y >= bottom-2) active = 'contact';
@@ -425,19 +441,13 @@ function motion() {
     }
   }
   if (reduced.matches) return;
-  const progress = clamp(y / Math.max(1,bottom));
-  const position = y-layout.journeyTop-layout.streetHeight;
+  progressBar.style.transform = `scaleX(${clamp(y / Math.max(1,bottom))})`;
+  if (modern) return;
   const climb = clamp(position / Math.max(1, layout.skillsTop-layout.streetHeight-h*.16));
   ascent.style.setProperty('--climb',climb);
-  progressBar.style.transform = `scaleX(${progress})`;
   station.style.setProperty('--ride',clamp(y/layout.heroHeight));
   rooftop.style.setProperty('--arrival',clamp((bottom-y)/h));
   window.frameCity?.(y,bottom,climb,h,layout);
-  if (mobile.matches) return;
-  const routeProgress = clamp((position+h*.62) / Math.max(1,layout.journeyHeight-layout.streetHeight));
-  const point = line.getPointAtLength(length * routeProgress);
-  line.style.strokeDashoffset = 1-routeProgress;
-  spark.setAttribute('transform',`translate(${point.x} ${point.y})`);
 }
 function schedule() { if (!raf) raf = requestAnimationFrame(motion); }
 const resize = new ResizeObserver(track);
@@ -450,10 +460,6 @@ mobile.addEventListener('change',()=>{
 });
 window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',schedule);
-window.addEventListener('pointermove',e=>{
-  if (reduced.matches || e.pointerType!=='mouse') return;
-  root.style.setProperty('--look', `${(e.clientX/innerWidth-.5)*16}px`);
-});
 reduced.onchange = () => {
   slideTransition?.cancel();
   for (const sky of all('.old-sky')) {
@@ -463,7 +469,6 @@ reduced.onchange = () => {
   scheduleProject();
   ascent.style.removeProperty('--climb');
   grid = reduced.matches;
-  root.style.removeProperty('--look');
   $('.station').style.removeProperty('--ride');
   $('.rooftop').style.removeProperty('--arrival');
   renderSkills();
@@ -479,11 +484,13 @@ $('.rocket').onclick = () => {
   setTimeout(()=>$('.rocket').classList.remove('launch'),950);
 };
 
-// Reuse the same pixel silhouette as the cat travels through the city.
-const rooftopCat = $('.cat');
-for (const companion of all('.companion')) {
-  companion.classList.add('cat');
-  companion.innerHTML = rooftopCat.innerHTML;
+// Reuse the same cat as it travels through the city.
+if (!modern) {
+  const rooftopCat = $('.rooftop .cat');
+  for (const companion of all('.companion')) {
+    companion.classList.add('cat');
+    companion.innerHTML = rooftopCat.innerHTML;
+  }
 }
 function react(button, duration) {
   clearTimeout(button.reset);

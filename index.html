@@ -6,10 +6,61 @@
   <meta name="description" content="Mahdiyar builds desktop tools, Android apps and interactive websites. Explore his projects on a pixel-art trip through Tehran.">
   <title>Mahdiyar — Software Developer</title>
   <link rel="icon" href="assets/cat.svg">
+  <script>
+    // Select the artwork and lighting before CSS starts fetching scene images.
+    const variant = new URLSearchParams(location.search).get('style');
+    const alternate = variant === 'modern' || variant === 'smooth';
+    const tehranHour = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Tehran',hour:'2-digit',hourCycle:'h23'});
+    let mode = 'auto';
+    try {
+      const saved = localStorage.getItem('mahdiyar-lighting');
+      if (['day','night','sunset'].includes(saved)) mode = saved;
+      if (localStorage.getItem('mahdiyar-language') === 'fa') {
+        document.documentElement.lang = 'fa';
+        document.documentElement.dir = 'rtl';
+      }
+    } catch {}
+    function lightingAt(date) {
+      if (mode !== 'auto') return mode;
+      const hour = Number(tehranHour.format(date));
+      return hour < 6 || hour >= 20 ? 'night' : hour < 16 ? 'day' : 'sunset';
+    }
+    document.documentElement.dataset.theme = lightingAt(new Date());
+    function whenParsed(render) {
+      if (document.readyState === 'loading') document.addEventListener('readystatechange', render, {once:true});
+      else render();
+    }
+    if (alternate) {
+      document.documentElement.dataset.style = variant;
+      document.querySelector('link[rel=icon]').href = variant === 'smooth' ? 'assets/smooth/cat.svg' : 'assets/monogram.svg';
+      const art = document.createElement('script');
+      art.src = `${variant}.js`;
+      art.setAttribute('blocking','render');
+      document.head.append(art);
+    }
+    whenParsed(() => {
+      document.querySelector('.brand img').src = document.querySelector('link[rel=icon]').href;
+      if (!alternate) {
+        for (const img of document.querySelectorAll('[data-pixel]')) img.src = `assets/${img.dataset.pixel}.png`;
+      } else {
+        document.querySelector('.compare').hidden = false;
+        if (variant === 'modern') document.querySelector('nav a').textContent = 'Home';
+      }
+    });
+  </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="city.css">
   <link rel="stylesheet" href="cinema.css">
   <link rel="stylesheet" href="low-tide.css">
+  <script>
+    if (alternate) {
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.setAttribute('blocking', 'render');
+      stylesheet.href = `${variant}.css`;
+      document.head.append(stylesheet);
+    }
+  </script>
   <script src="language.js" defer></script>
   <script src="activity.js" defer></script>
   <script src="sound.js" defer></script>
@@ -47,7 +98,7 @@
   <a class="skip" href="#projects">Skip to projects</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="Mahdiyar, back to top"><img src="assets/cat.svg" alt="" width="35" height="28"><span>Mahdiyar</span></a>
+      <a class="brand" href="#top" aria-label="Mahdiyar, back to top"><img alt="" width="35" height="28"><span>Mahdiyar</span></a>
       <nav aria-label="Main"><a href="#top">Metro</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#building">Studio</a><a href="#contact">Contact</a></nav>
       <div class="settings">
       <button class="language" lang="fa" aria-label="فارسی">فا</button>
@@ -67,13 +118,13 @@
       <div class="station" aria-hidden="true">
         <div class="layer backdrop"></div><div class="orb"></div><div class="layer clouds"></div><div class="layer windows"></div>
         <div class="train"><div></div></div>
-        <img class="layer" src="assets/platform.png" alt=""><img class="layer crowd" src="assets/commuters.png" alt="">
+        <img class="layer" data-pixel="platform" alt=""><img class="layer crowd" data-pixel="commuters" alt="">
       </div>
       <div class="wrap intro">
         <p class="meta"><i></i>Tehran, Iran <span>·</span> <time></time></p>
         <h1 id="name">Mahdiyar<span aria-hidden="true">_</span></h1>
         <p class="role">Software Developer</p>
-        <div class="actions"><a class="btn primary" href="#projects">View projects <svg class="down"><use href="#arrow"/></svg></a><a class="btn" href="https://github.com/calledLifelss" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a></div>
+        <div class="actions"><a class="btn primary" href="#projects">View projects <svg class="down"><use href="#arrow"/></svg></a><a class="btn" href="https://github.com/MahdiyarIsHere" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a></div>
       </div>
     </section>
     <div class="journey">
@@ -94,8 +145,7 @@
         <i class="cab"></i>
       </div>
       <svg class="trail" aria-hidden="true">
-        <defs><linearGradient id="afterglow" x2="0" y2="1"><stop stop-color="#ffb577"/><stop offset=".48" stop-color="#ff89be"/><stop offset="1" stop-color="#ae8aff"/></linearGradient></defs>
-        <path class="route"/><path class="line" stroke="url(#afterglow)" pathLength="1" stroke-dasharray="1"/>
+        <path class="route"/><path class="line" stroke="var(--accent)" pathLength="1" stroke-dasharray="1"/>
         <g class="stops"><circle/><circle/><circle/><circle/><circle/><circle/></g>
         <path class="spark" d="M-2-3v-5h4v5h1v1h5v4H3v1H2v5h-4V3h-1V2h-5v-4h5v-1Z"/>
       </svg>
@@ -104,10 +154,10 @@
           <p>Hey, I’m Mahdiyar. I build <em>desktop tools, Android apps</em> and interactive websites.</p>
           <p>I’m currently learning Python and exploring AI.</p>
         </div>
-        <a class="contributions" href="https://github.com/calledLifelss?tab=overview" target="_blank" rel="noopener">
-          <div><svg><use href="#github"/></svg><strong>294 contributions</strong><svg><use href="#external"/></svg></div>
+        <a class="contributions" href="https://github.com/MahdiyarIsHere?tab=overview" target="_blank" rel="noopener">
+          <div><svg><use href="#github"/></svg><strong>298 contributions</strong><svg><use href="#external"/></svg></div>
           <div class="buildings" aria-hidden="true"></div>
-          <small>GitHub activity · Nov 19 – Dec 18, 2026</small>
+          <small>GitHub activity · Nov 23 – Dec 22, 2026</small>
         </a>
       </section>
       <div class="overpass" aria-hidden="true">
@@ -145,22 +195,22 @@
         <div class="girders"></div>
         <div class="steel-beam">
           <svg class="crew welder" viewBox="0 0 32 32" shape-rendering="crispEdges">
-            <path fill="#111328" d="M4 30v-4h6v-9h9v3h5v8h3v4h-8v-7h-3v6H4z"/>
-            <path fill="#606586" d="M11 23h4v6H9v-2h3zm5-2h6v2h-6z"/>
+            <path fill="#1a1714" d="M4 30v-4h6v-9h9v3h5v8h3v4h-8v-7h-3v6H4z"/>
+            <path fill="#6e655c" d="M11 23h4v6H9v-2h3zm5-2h6v2h-6z"/>
             <g class="welding-arm">
-              <path fill="#17172c" d="M10 13h3V7h8v7h-3v2h4v5h4v5h-7v-3H8v-7h2z"/>
+              <path fill="#1e1a16" d="M10 13h3V7h8v7h-3v2h4v5h4v5h-7v-3H8v-7h2z"/>
               <path fill="#e36b39" d="M11 14h6v7h-7v-4h1z"/><path fill="#fcd377" d="M11 17h6v2h-6zm11 5h3v3h-3z"/>
-              <path fill="#ffbe4c" d="M11 8V5h2V3h6v2h2v2h3v2H11z"/><path fill="#5df6ff" d="M17 10h5v2h-5z"/>
-              <path fill="#a6aed9" d="M24 25h2v2h2v2h2v2h-2v-2h-2v-2h-2z"/>
+              <path fill="#ffbe4c" d="M11 8V5h2V3h6v2h2v2h3v2H11z"/><path fill="#6fe6dd" d="M17 10h5v2h-5z"/>
+              <path fill="#9cced0" d="M24 25h2v2h2v2h2v2h-2v-2h-2v-2h-2z"/>
             </g>
           </svg>
           <div class="arc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <svg class="crew foreman" viewBox="0 0 26 36" shape-rendering="crispEdges">
-            <path fill="#131529" d="M9 6h9v7h2v13h-1v7h3v3h-8v-9h-3v9H4v-3h3V22H5V12h5z"/>
+            <path fill="#1a1714" d="M9 6h9v7h2v13h-1v7h3v3h-8v-9h-3v9H4v-3h3V22H5V12h5z"/>
             <path fill="#ffab70" d="M8 6h6v6H9V9H8z"/>
             <path fill="#ffcb4b" d="M6 5h3V2h2V1h6v2h2v4H6z"/>
             <path fill="#db603b" d="M8 13h10v11H8z"/><path fill="#fce580" d="M10 13h2v11h-2zm5 0h2v11h-2zM8 20h10v2H8z"/>
-            <g class="signal-arm"><path fill="#18172a" d="M6 14h4v4H2v-8h4z"/><path fill="#ffb454" d="M2 7h4v5H2z"/></g>
+            <g class="signal-arm"><path fill="#1a1714" d="M6 14h4v4H2v-8h4z"/><path fill="#ffb454" d="M2 7h4v5H2z"/></g>
           </svg>
         </div>
       </div>
@@ -211,7 +261,7 @@
                 <path fill="#952d34" d="M84 12h18l27 44v9l-27 46H84L56 65v-9Z"/>
                 <path fill="#dc4b38" stroke="#ff9660" stroke-width="2" d="M84 10h18l27 44v9l-27 43H84L56 63v-9Z"/>
                 <path stroke="#ffdc9b" stroke-width="1.5" d="M86 16h14l23 39v7l-23 38H86L62 62v-7Z"/>
-                <circle cx="93" cy="24" r="4" fill="#19162a" stroke="#f8cd87"/>
+                <circle cx="93" cy="24" r="4" fill="#1c1409" stroke="#f8cd87"/>
                 <g text-anchor="middle" fill="#fff0bc" font-family="Mono,monospace" font-weight="700"><text x="93" y="44" font-size="8">SUNSET</text><text x="93" y="70" font-family="Pixel,monospace" font-size="31">18</text><text x="93" y="81" font-size="7">MOTEL</text></g>
               </g>
               <path d="M46 31Q40 -12 81 6Q95 10 93 24" stroke="#ae8564" stroke-width="5"/><path d="M46 31Q40 -12 81 6Q95 10 93 24" stroke="#ffecb5" stroke-width="2"/>
@@ -260,8 +310,8 @@
       <div class="alley-window">
         <div class="alley">
           <div class="far-end"></div>
-          <canvas width="560" height="310" class="masonry" aria-hidden="true"></canvas>
-          <canvas width="560" height="310" class="puddles" aria-hidden="true"></canvas>
+          <img class="masonry" data-pixel="alley-masonry" loading="lazy" width="560" height="310" alt="">
+          <img class="puddles" data-pixel="alley-puddles" loading="lazy" width="560" height="310" alt="">
           <div class="lanterns"></div>
           <button class="companion" aria-label="Pet the alley cat"></button>
         </div>
@@ -269,16 +319,16 @@
     </div>
     <section id="contact" aria-labelledby="end-title">
       <div class="rooftop">
-        <div class="sky layer"></div><img class="layer clouds" src="assets/clouds.png" alt=""><div class="moon"></div>
+        <div class="sky layer"></div><img class="layer clouds" data-pixel="clouds" loading="lazy" alt=""><div class="moon"></div>
         <span class="meteor"></span><span class="meteor second"></span>
-        <img class="layer birds" src="assets/birds.png" alt=""><img class="layer city" src="assets/city.png" alt=""><img class="layer shimmer" src="assets/glints.png" alt=""><img class="layer roof" src="assets/roof.png" alt="">
+        <img class="layer birds" data-pixel="birds" loading="lazy" alt=""><div class="layer city"></div><img class="layer shimmer" data-pixel="glints" loading="lazy" alt=""><img class="layer roof" data-pixel="roof" loading="lazy" alt="">
         <button class="cat" aria-label="Pet the rooftop cat">
           <svg viewBox="0 0 52 46" aria-hidden="true" shape-rendering="crispEdges">
             <g class="curled">
               <path d="M6 39v-7h2v-4h4v-4h6v-2h10v2h5v2h3v3h6v4h4v6Z"/>
               <path d="M26 35V20h3v3h3v2h7v-2h2v-3h3v13h2v3h-3v2H29v-3Z"/>
               <path fill="#ffbb8f" d="M27 21h2v3h-2zm15 0h2v3h-2zm-12 9h4v1h-4zm8 0h4v1h-4zM12 24h6v1h-6zm6-2h9v1h-9z"/>
-              <path fill="#382340" d="M8 34h2v2h12v-2h7v2h-5v2H9v-1H8z"/>
+              <path fill="#2c221b" d="M8 34h2v2h12v-2h7v2h-5v2H9v-1H8z"/>
             </g>
             <g class="arching">
               <path d="M3 10h3v9h3v3h6v-2h7v2h4v3h4v3h5v5h4v3h10v3H33v-2h-5v-4h-6v-3h-6v9H7v-3h4V25H7v-3H4v-3H3Z"/>
@@ -298,11 +348,11 @@
       </div>
       <div class="wrap closing"><h2 id="end-title">Let’s build something <em>together.</em></h2>
         <div class="actions"><a class="btn primary" href="https://t.me/MahdiyarIsTheGuy" target="_blank" rel="noopener"><svg><use href="#telegram"/></svg>Message on Telegram</a>
-        <a class="btn" href="https://github.com/calledLifelss" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a></div>
+        <a class="btn" href="https://github.com/MahdiyarIsHere" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a></div>
       </div>
     </section>
   </main>
-  <footer class="wrap"><a href="https://t.me/MahdiyarIsTheGuy">@MahdiyarIsTheGuy</a><a class="rocket" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15V8l4-6 4 6v7zm0-5-5 5v4l5-4m8-5 5 5v4l-5-4M10 18v2m4-2v2m-2-2v4"/><circle cx="12" cy="9" r="1"/></svg></a></footer>
+  <footer class="wrap"><a href="https://t.me/MahdiyarIsTheGuy">@MahdiyarIsTheGuy</a><a class="compare" href="./" hidden>Pixel version</a><a class="rocket" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15V8l4-6 4 6v7zm0-5-5 5v4l5-4m8-5 5 5v4l-5-4M10 18v2m4-2v2m-2-2v4"/><circle cx="12" cy="9" r="1"/></svg></a></footer>
   <dialog aria-labelledby="preview-title">
     <div class="dialog-head"><h3 id="preview-title"></h3><button class="zoom">Zoom in</button><button class="icon close" aria-label="Close preview"><svg><use href="#close"/></svg></button></div>
     <div class="image-frame" tabindex="0"><img alt=""></div>
